@@ -1,0 +1,4 @@
+Depth zero through eight: 1 7 37 343 1213 8491 50427 555005 1409050
+Children at depth seven: 56470 120337 118497 102308 78387 49458 23201 6025 322
+Product upper millionths, q = 4000 8796644
+Product upper millionths, q = 2800 7843225

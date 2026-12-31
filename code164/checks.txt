@@ -1,0 +1,8 @@
+MATCH moments4
+MATCH endpoint
+MATCH finite
+MATCH tree
+MATCH lattice24
+MATCH localizing
+MATCH dyadic
+PASS on 7 programs.

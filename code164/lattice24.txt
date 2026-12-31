@@ -1,0 +1,3 @@
+Two-sided column entries: 4296
+Invertible consecutive blocks: 250
+Chebyshev inversion identities: 100

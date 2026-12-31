@@ -1,0 +1,1234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[titles]{tocloft}
+\setlength{\cftsecnumwidth}{2em}
+\renewcommand{\arraystretch}{1.15}
+\postdisplaypenalty=10000
+\predisplaypenalty=10000
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,shapes.geometric}
+\usepackage{hyperref}
+
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\hypersetup{
+    colorlinks=true,
+    citecolor=citeblue,
+    linkcolor=black,
+    urlcolor=urlgreen,
+    bookmarksnumbered=true,
+    pdflang=en,
+    pdftitle={Arithmetic easiness VII: integer moments and capacity},
+    pdfauthor={T. Banica and S. Pineda Montoya}
+}
+
+\newtheorem{introtheorem}{Theorem}
+\renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\flushbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\ifdefined\pdfinfoomitdate
+    \pdfinfoomitdate=1
+    \pdfsuppressptexinfo=15
+    \pdftrailerid{}
+\fi
+
+\title{Arithmetic easiness\\VII: integer moments and capacity}
+\author{T. Banica and S. Pineda Montoya}
+\date{}
+
+\linespread{1.040}
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+For a positive measure with integer moments, we study which primes admit a realization of these moments on the $p$-adic integers. We prove a converse to the P\'olya-Bertrandias capacity bound with prescribed supports and orders. At minimum capacity we construct measures of every positive integer mass when the real support can vary. On $[-4,4]$ we obtain the $2$-adic Mahler bound on a set of indices of density one. We compute the exact dyadic minima of the Mahler valuations for the arcsine and semicircle laws of radius $4$. We also prove a finiteness theorem for polynomials in arbitrarily many variables.
+\end{abstract}
+
+\begin{figure}[!b]
+\footnotesize
+\raggedright
+\rule{.28\textwidth}{.4pt}\par
+\vspace{2pt}
+\textit{2020 Mathematics Subject Classification.} 44A60 (11S80, 31C15, 60B15).\\
+\textit{Key words.} Integer moments, Hankel determinant, $p$-adic measure, capacity, Mahler coefficients.
+\end{figure}
+
+\begingroup
+\color{linkred}
+\hypersetup{linkcolor=linkred}
+\setlength{\cftbeforesecskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\tableofcontents
+\endgroup
+
+\setlength{\parskip}{2pt plus 2pt}
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+The main character $\chi=\sum_i u_{ii}$ has the semicircle law $\gamma_1$ for $O_N^+$ with $N\ge2$ and the free Poisson law $\pi_1$ for $S_N^+$ with $N\ge4$ \cite{banica,bsp}. The even moments of $\gamma_1$ and all the moments of $\pi_1$ are the Catalan numbers $C_n$. The odd moments of $\gamma_1$ vanish.
+
+Does the common length $4$ of $[-2,2]$ and $[0,4]$ exclude all compact $p$-adic realizations of finite order \cite{series6}? Yes, by a criterion of P\'olya \cite{Polya} and Bertrandias \cite{BertrandiasLocal}.
+
+What changes at length $8$? We can construct a probability measure with integer moments and support $[-4,4]$ which admits a realization at $2$ and none at any odd prime. We can even prescribe any positive integer as the least order at $2$.
+
+For a character law the integrality has a simple explanation. Writing $h$ for the Haar functional, we have $h(\chi^n)=\dim Fix(u^{\otimes n})$. This formula leads to the question of what becomes of the same sequence of integers over different fields \cite{GL,OB}. For easy quantum groups defined by relations among involutions, the problem in \cite{GL} is whether a dilation of the character law can be a bounded measure on $\mathbf Z_p$ when the diagonal group is infinite. We ask how the size of the real support constrains all admissible primes at once.
+
+For each prime put $C=\mathbb C_p$ and write $v=v_p$ with $v(p)=1$. For a compact nonempty $E\subset C$ we allow a linear functional $\Lambda$ on $C[x]$ bounded by a constant times the supremum of the divided differences of the test polynomial on $E$ through some fixed finite order. The nodes may coincide. Order $0$ means a bounded measure. A sequence $m_j$ is realized by $\Lambda$ if $\Lambda(x^j)=m_j$. For an affine change $x\to u+bx$ the moments become $\Lambda((u+bx)^j)$ where $u,b\in C$ and $b\ne0$. All choices may depend on the prime.
+
+For infinite support the P\'olya-Bertrandias criterion applied to the Cauchy transform bounds the set of primes even for functionals of finite order. See Amice \cite{Amice} and the more general adelic criterion of Cantor \cite{Cantor}. For finite spectra one uses splitting of primes instead.
+
+{\samepage
+\begin{introtheorem}
+Let a nonzero finite positive real measure have integer moments and support in an interval of length $4a$, with $a>0$. Write $S$ for the primes at which some invertible affine change of these moments has a finite-order realization on $\mathbf Z_p$. If the support is finite, $S$ has positive relative natural density. Otherwise
+$$\sum_{p\in S}\frac{\log p}{p-1}\le\log a$$
+and the relative natural density is zero. Both conclusions hold also with nonzero dilations in place of affine changes.
+\end{introtheorem}
+\par}
+
+Write $A_S=\prod_{p\in S}p^{1/(p-1)}$. For a compact real support $H$ we can replace the interval parameter $a$ by the transfinite diameter $d(H)$. Can we achieve equality and specify the order at each prime?
+
+{\samepage
+\begin{introtheorem}
+Let $H$ be an infinite compact real set of transfinite diameter $a$. Let $S$ be a nonempty set of primes with $A_S<\infty$ and fix integers $h_p\ge0$ for $p\in S$. Suppose $a>A_S$, or $a=A_S$ with $S$ infinite or at least one $h_p>0$. For every integer
+$$M>\frac1{2(a-1)}$$
+there is a positive real measure of mass $M$ with integer moments and support exactly $H$. At every $p\in S$ the least order of a realization of these moments on any compact set in $\mathbb C_p$ is $h_p$, attained on $\mathbf Z_p$. At every other prime there is no compact realization of finite order.
+\end{introtheorem}
+\par}
+
+Smith \cite{Smith} studies a related problem at the real place. Which probabilities are limits of the distributions of conjugates of algebraic integers? Each full set of conjugates gives integer moments before normalization, since the power sums are traces. In Theorem B we impose integrality on a single measure of fixed mass.
+
+For $S=\{2\}$ we have $A_S=2$, giving our example with $M=1$. In the construction we correct one moment at a time. A signed measure extracting a leading coefficient changes the new moment while leaving all the earlier ones fixed. On the real side we must reserve enough mass to absorb the negative parts of these corrections. On the local side we can often prescribe the exact supports in finite extensions and even the least possible fields.
+
+What happens at equality if $S$ is finite and all orders are zero? If we can choose the real support, the minimum capacity is attained at every positive integer mass, even on a Cantor set. For the particular interval $[-4,4]$ the question remains open. To state what we can do, put
+$$b_n=\Lambda\left(\binom{x}{n}\right)$$
+where $\Lambda(x^j)=m_j$. A bounded realization on $\mathbf Z_2$ exists precisely when the numbers $|b_n|_2$ are bounded, and its norm is their supremum.
+
+The arcsine probability on $[-4,4]$ has $v_2(b_{2^k})=3-2^{k-1}$ for $k\ge3$. For the semicircle law of radius $4$ the same formula holds for $k\ge6$. How much must we change the arcsine law to obtain boundedness?
+
+{\samepage
+\begin{introtheorem}
+There is a probability measure with integer moments and support $[-4,4]$ for which $|b_n|_2\le1$ on a set of natural density one. Its density relative to the arcsine probability can be taken continuous and uniformly as close to one as desired.\par\nobreak
+There is also a symmetric probability measure with integer moments for which $|b_n|_2\le1$ for every $n$, with real support $H$ satisfying
+$$d(H)=2,\qquad [-4,4]\subset H\subset [-4-1/1000,4+1/1000]$$
+and with at most countably many points outside $[-4,4]$.
+\end{introtheorem}
+\par}
+
+Writing $x=4\cos\theta$ turns the interval problem into one about orthogonal polynomials on the circle. The Szeg\H{o} recursion \cite{Simon} describes the possible next moments. The first construction uses lattices of consecutive Chebyshev coefficients. One exceptional index in a block can give us enough freedom to impose the bound on all the other indices. The second construction uses a finite atomic measure for the initial moments and corrections on intervals shrinking to $[-4,4]$. Asking for the bound at every index on the exact interval leads to a tree of finite moment lists. At norm one we exhibit a path through degree $33841$, without deciding the existence of an infinite path.
+
+There is also a restriction on polynomial constructions at equality. For instance, a rational polynomial in any number of independent copies of a variable with the moments of Theorem B on $[-4,4]$ at $2$ can map the cube to the same interval and preserve bounded denominators of all mixed powers only if it is constant or a signed coordinate. An average bound already gives finiteness. Write $\eta$ for the arcsine probability on $[-4,4]$. Given $B\ge1$, the conditions
+$$f\in\mathbb Z[1/2][x_1,\ldots,x_k],\qquad f(\mathbf Z_2^k)\subset\mathbf Z_2,\qquad \int |f|\,d\eta^{\otimes k}\le B$$
+leave only finitely many polynomials up to renaming and omitting unused variables, even when $k$ can vary.
+
+The paper is organized as follows. Sections 1-4 give the local estimates, compare Hankel determinants and treat character laws. Sections 5-7 construct measures with prescribed supports and initial moments. In Section 8 we prescribe local orders at equality. Sections 9 and 10 study the Mahler bounds and the finite moment problem at $2$. Section 11 deals with polynomials and Section 12 describes the computational checks.
+
+\medskip
+\noindent\textit{Acknowledgments.} OpenAI ChatGPT and Codex assisted with the mathematical exploration, the proofs, the computer programs and the preparation of the manuscript. Anthropic Claude helped with the reports, sometimes leading to new theorems. We are very grateful to both.
+
+\section{Admissible primes}
+\label{p:adelic}
+Suppose $m_j\in\mathbb Z$ for $j\ge0$. The same data define linear functionals on $\mathbb R[x]$ and on $\mathbb C_p[x]$ for every prime $p$, by specifying the value on each monomial. To distinguish these interpretations we write
+$$m_j=\int_{\mathbb R}x^j\,d\mu(x)=\Lambda_p(x^j)$$
+whenever the first functional is given by a positive measure of compact real support and the second admits the indicated local realization. We use $\log$ for the natural logarithm. A prime is admissible for an affine change if there are $u,b\in\mathbb C_p$, $b\ne0$, for which the sequence
+$$\sum_{k=0}^j\binom jk u^{j-k}b^k m_k\qquad(j\ge0)$$
+has a realization of finite order on $\mathbf Z_p$. For dilations we impose $u=0$. One must allow the order and the bound of the functional to vary with $p$ in making a simultaneous estimate.
+
+Fix $p$, put $C=\mathbb C_p$ and write $|x|=p^{-v(x)}$, with $v=v_p$, $v(0)=+\infty$. The valuation ring of $C$ is denoted by $\mathcal O$. We recall the estimates of \cite{series6} in the precise form needed here. On a nonempty compact $E\subset C$, the divided difference of a polynomial is determined by $[x_0]f=f(x_0)$ and
+$$[x_0,\ldots,x_j]f=\frac{[x_1,\ldots,x_j]f-[x_0,\ldots,x_{j-1}]f}{x_j-x_0}$$
+for distinct nodes, with polynomial continuation to repeated nodes. This is a symmetric polynomial in its arguments. In particular $[a,\ldots,a]f=f^{(j)}(a)/j!$. A linear functional on $C[x]$ has order at most $h$ on $E$ for an integer $h\ge0$ when
+$$|\Lambda(f)|\le K_0\|f\|_{E,h},\qquad \|f\|_{E,h}=\max_{0\le j\le h}\sup_{x_0,\ldots,x_j\in E}|[x_0,\ldots,x_j]f|$$
+for a constant $K_0$. We use the completion after taking the quotient by the null space. These definitions retain derivatives at isolated points. If the functional is of order at most $h$ on $E$, it has the same bound on a larger compact set. An invertible affine substitution preserves the order after transforming $E$, since the order-$j$ difference acquires the factor $b^j$ for slope $b$. The product rule for divided differences also gives boundedness of multiplication by a fixed polynomial.
+
+{\samepage
+\begin{lemma}\label{p:cutoff}
+Partition $E$ into relative balls of the same positive radius $r\le1$, taken closed. For $f$ given by a polynomial on each ball, use the polynomial germs at repeated nodes. If the Gauss norm of every piece on its ball is at most $M$, then
+$$\|f\|_{E,h}\le M r^{-h}$$
+These piecewise polynomials belong to the completion at every fixed order. In particular one may cut off a polynomial to a clopen set and then compare $2$ realizations on the union of their compact sets.
+\end{lemma}
+\par}
+
+\begin{proof}
+For $f=\sum_j c_j(x-a)^j$ its Gauss norm on the ball of center $a$ and radius $r$ means $\max_j |c_j|r^j$. On one piece the divided difference of order $k$ of $(x-a)^j$ is zero for $k>j$ and otherwise the complete homogeneous symmetric polynomial of degree $j-k$ in the shifted nodes, by the recursion. This gives the bound $Mr^{-k}$. Between different pieces one can choose the first and last nodes in different balls. The denominator then has absolute value greater than $r$ and induction gives the same estimate.
+
+Polynomials are uniformly dense on $E$ by non-Archimedean approximation \cite{AS}. In particular a polynomial $R$ approximates the indicator $1_B$ of a clopen set $B$ with error strictly less than one. Refine the partition so that each local Gauss norm of $R-1_B$ is less than one. This is possible by uniformly bounding the Taylor coefficients of positive degree and taking the radius sufficiently small. In each of these norms $R^{p^k}$ tends to $1_B$, using
+$$|(1+z)^p-1|\le\max(p^{-1}|z|,|z|^p)\qquad(|z|<1)$$
+on the pieces in $B$. The same inequality holds for the Gauss norm by submultiplicativity. Multiplying by any fixed polynomial and applying the estimate on this fixed partition gives the required approximation.
+\end{proof}
+
+The local order bound also survives polynomial changes of the variable, even in the presence of repeated nodes.
+
+{\samepage
+\begin{lemma}\label{p:push}
+If $P\in C[x]$ and $\Lambda$ has order at most $h$ on $E$, then $f\to\Lambda(f\circ P)$ has order at most $h$ on $P(E)$.
+\end{lemma}
+\par}
+
+\begin{proof}
+For $j\ge1$ the divided difference of $f\circ P$ at $x_0,\ldots,x_j$ is the sum over $0=i_0<\ldots<i_k=j$ of
+$$[P(x_{i_0}),\ldots,P(x_{i_k})]f \prod_{l=1}^k[x_{i_{l-1}},\ldots,x_{i_l}]P$$
+Indeed, the divided-difference product rule applied to $(z-P)(z-P)^{-1}=1$ gives this formula first for $f(t)=(z-t)^{-1}$ by expansion from the first node. Taking coefficients of $z^{-1}$ after multiplying by powers of $z$ gives the monomials, including repeated nodes. The factors involving $P$ are bounded on the compact grids through order $h$. This proves the claim.
+\end{proof}
+
+A power series is called D-finite if it solves a nontrivial homogeneous linear differential equation with polynomial coefficients. By \cite{series6}, if $\Lambda$ has order at most $h$ on $E$ and $\sum_{j\ge0}\Lambda(x^j)z^j$ is D-finite, then $\Lambda$ is a finite sum of evaluations of derivatives of orders at most $h$ at points of $E$. In particular the Cauchy transform $\sum_{j\ge0}\Lambda(x^j)z^{-j-1}$ is rational and all its poles lie in $E$. Conversely, any such finite sum has a rational moment series. For finite spectra the location of the poles matters. For infinite support the local norms give direct bounds on the moments.
+
+\section{Reduction to the unit ball}
+The differential equation method treats the problem in \cite{GL} one prime at a time in the D-finite case. To compare several primes we use integer Hankel determinants as in P\'olya \cite{Polya} and Bertrandias \cite{Bertrandias,BertrandiasLocal}. First we remove all points of absolute value greater than one from the local set. This also gives a congruence obstruction.
+
+{\samepage
+\begin{lemma}\label{p:integral}
+Suppose $m_j\in\mathcal O$ for all $j$ and a functional of order at most $h$ on a compact $E$ has these moments. If some $m_j\ne0$, then $E_0=E\cap\mathcal O$ is nonempty and the moments admit a functional of order at most $h$ on $E_0$. For each $s>0$ there are $N,T$, with $T>0$, such that $v(m_{n+T}-m_n)\ge s$ for all $n\ge N$.
+\end{lemma}
+\par}
+
+\begin{proof}
+Suppose $R=\max_{E}|x|>1$, choose $u\in E$ of absolute value $R$, and put $B=\{x\in E:|x|=R\}$. The reductions of $x/u$ on $B$ form a finite subset of $\overline{\mathbb F}_p^\times$. Choose a common multiple $d$ of their orders. Then $(x/u)^{dp^k}$ tends to $1_B$ in the order-$h$ seminorm. Indeed, on a sufficiently fine fixed partition into balls of radius $r\le1$, the Gauss norms of $(x/u)^d-1_B$ are uniformly less than one. Raising to $p^k$ gives the assertion by the same estimates as Lemma~\ref{p:cutoff}. For each $j\ge0$ we obtain
+$$\Lambda(1_B x^j)=\lim_k u^{-dp^k}m_{j+dp^k}=0$$
+Thus we can discard $B$. Restriction to a nonempty clopen complement is bounded in its own order-$h$ seminorm. In fact, extension by zero costs at most $\min(1,\delta)^{-h}$ for separation $\delta$ between the pieces, by the divided-difference recursion with end nodes in different pieces. Only finitely many radii above one occur, since $E$ is covered by finitely many balls of radius $1$. This proves the first assertion.
+
+On $E_0$ repeat the partition argument with $u=1$ and the unit locus. On unit balls of the partition the Gauss norms of $x^{dp^k}-1$ tend to zero, and those of $x^n$ are at most $1$. On the remaining balls the Gauss norms of $x^n$ tend to zero. Here the partition is chosen with radius strictly below one and $d=1$ suffices if there are no units. Take $T=dp^k$ with $k$ large and then $N$ large. Applying the estimate of Lemma~\ref{p:cutoff} to $x^n(x^T-1)$ proves the claim.
+\end{proof}
+
+Consider the Raney numbers $R_n(D,l)$ with generating series $F^l$, where $F=1+zF^D$, $D\ge2$, $l\ge1$ and $F(0)=1$. More generally take $J\in\mathbb Z[t]$ with nonconstant reduction modulo $p$. A sequence congruent termwise modulo $p$ to the coefficients of $J(F)$ cannot have a compact finite-order realization if its terms lie in $\mathcal O$. Indeed, Lemma~\ref{p:integral} forces eventual periodicity, which would make the reduction of $J(F)$ rational over the residue field. Writing it as $R(z)$ and substituting $z=(t-1)/t^D$ gives $J(t)=R((t-1)/t^D)$, impossible at infinity since $R$ is regular at zero. This reasoning works even for perturbations whose generating series satisfy no differential equation. It uses raw coefficients, independently of periodicity of normalized digit quotients.
+
+The Bell numbers $B_n=\#P(n)$ count partitions of $n$ points and are the moments of the Poisson law $p_1$. These are periodic modulo each power of $p$ by the congruences of Barsky \cite{Barsky,bar}, yet they have no compact realization of any finite order by the Poisson threshold in \cite{series6}. Thus the congruence test is a necessary condition only.
+
+\section{Hankel determinants at several primes}
+For a nonempty compact $E\subset\mathcal O$, let $\mathcal B_t$ be the finite partition into relative closed balls of radius $p^{-t}$ and set $b_E(t)=\#\mathcal B_t$. Define
+$$I_L(\nu)=\int_0^L\sum_{B\in\mathcal B_t}\nu(B)^2\,dt,\qquad c_L(E)=\min_\nu I_L(\nu),\qquad c(E)=\lim_{L\to\infty}c_L(E)$$
+Here $\nu$ runs over \emph{real} Borel probability measures on $E$. The integrand is monotone. Equivalently $I_L$ is the double integral of $\min(L,v(x-y))$, a bounded continuous function. Weak compactness gives the minimum and
+$$c(E)=\min_\nu\iint v(x-y)\,d\nu(x)d\nu(y) \ \ge\ \int_0^\infty\frac{dt}{b_E(t)}>0$$
+Indeed, a weak limit along a subsequence of minimizers for $L\to\infty$ has every fixed truncated energy at most $c(E)$. Use monotone convergence and Cauchy-Schwarz. When $c(E)$ is finite the minimizing probability is unique. $2$ distinct probabilities differ on a ball, hence on partitions throughout a nonempty interval of radii, as compactness gives only finitely many distances above any positive cutoff. Strict convexity of the sum of squares on these partitions proves uniqueness.
+
+For a finite extension $K/\mathbb Q_p$ of ramification index $e$ and residue cardinality $q$, and $u+b\mathcal O_K\subset\mathcal O$, $b\ne0$, one has
+$$c(u+b\mathcal O_K)=v(b)+\frac{1}{e(q-1)}$$
+Indeed translated and scaled Haar probability assigns equal mass to all balls of each partition. Their count is $1$ up to $v(b)$ and then $q^{\lceil e(t-v(b))\rceil}$. Thus the minimum is $v(b)+e^{-1}\sum_{j\ge1}q^{-j}$, as claimed.
+
+{\samepage
+\begin{proposition}\label{p:hankel}
+For moments of a functional with bound $K_0>0$ and order at most $h$ on $E\subset\mathcal O$ compact and nonempty, write $D_n=\det(m_{i+j})_{0\le i,j<n}$. For all $n\ge1$ and $L>0$,
+$$v(D_n)\ge n^2 c_L(E)-nL(1+h)-n\log_p K_0-v(n!)$$
+In particular $\liminf_n v(D_n)/n^2\ge c(E)$.
+\end{proposition}
+\par}
+
+\begin{proof}
+For $V=\prod_{i<j}(x_j-x_i)$, expansion of $2$ determinants gives $\Lambda^{\otimes n}(V^2)=n!D_n$. Choose any list of $n$ balls of radius $r=p^{-L}$ centered at $a_i\in E$, allowing repetitions. The multivariate Gauss norm of $x_j-x_i$ on the product is $\max(r,|a_i-a_j|)$. For $0\le t\le L$ write $n_B$ for the number of centers in a ball $B$ of radius $p^{-t}$. Then
+$$2\sum_{i<j}\min(L,v(a_i-a_j)) =\int_0^L\left(\sum_B n_B^2-n\right)dt \ge n^2c_L(E)-nL$$
+The inequality uses the empirical probability $n^{-1}\sum_i\delta_{a_i}$. Consequently the Gauss norm of $V^2$ on every such product is at most $p^{-n^2c_L(E)+nL}$. Applying $\Lambda$ in one variable increases the uniform Gauss bound on products in the remaining variables by at most $K_0r^{-h}$. To see this, expand in the remaining variables about their centers, and use the estimate of Lemma~\ref{p:cutoff} for each coefficient polynomial in the first variable, retaining the radius weight of that coefficient. Iterate $n$ times and divide by $n!$. First letting $n$ grow at fixed $L$ and then increasing $L$ proves the assertion.
+\end{proof}
+
+To relate this estimate to the P\'olya-Bertrandias criterion \cite{Amice,BertrandiasLocal}, consider the Cauchy transform
+$$G(z)=\sum_{j\ge0}m_j z^{-j-1}$$
+at infinity. For a real measure it is analytic off its support. At $p$ a functional $\Lambda$ of finite order on $E\subset\mathcal O$ gives $G(z)=\Lambda((z-x)^{-1})$ off $E$. Indeed, for $|z-x|\ge\delta>0$ for all $x\in E$ partition $E$ into balls of radius $r<\min(1,\delta)$. On a ball centered at $u$ expand in powers of $(x-u)/(z-u)$. The ratio has Gauss norm at most $r/\delta$, so Lemma~\ref{p:cutoff} gives uniform approximation of $G$ by rational functions with poles in $E$.
+
+An interval of length $4a$ has capacity $a$. The local capacity of $E$ is $p^{-c(E)}$. In fact the estimate for $V^2$ above bounds the transfinite diameter of the union of balls of radius $p^{-L}$ about $E$ by $p^{-c_L(E)}$. For the reverse bound on $E$ average the pair valuations over independent samples from a minimizing probability when $c(E)<\infty$.
+
+The product criterion forces rationality when the product of capacities over the real place and finitely many primes is less than $1$, since we can still use slightly enlarged local sets. Rationality bounds the Hankel rank, impossible for a positive measure of infinite support. We give a direct determinant proof of the resulting inequality.
+
+{\samepage
+\begin{theorem}\label{p:budget}
+Let $m_j\in\mathbb Z$ be the moments of a finite positive real measure with infinite support in an interval of length $4a$. At primes $p\in S$ suppose there are realizations of finite order on compact sets $E_p\subset\mathbb C_p$. Then
+$$\sum_{p\in S} c(E_p\cap\mathcal O_{\mathbb C_p})\log p\le\log a$$
+In particular, if at each such prime an invertible affine change of the moments admits a finite-order realization on $\mathcal O_{K_p}$ for a finite extension $K_p/\mathbb Q_p$, then
+$$\sum_{p\in S}\frac{\log p}{e_p(q_p-1)}\le\log a$$
+The slopes, translations, orders and bounds may depend on $p$.
+\end{theorem}
+\par}
+
+\begin{proof}
+The real Gram determinants $D_n$ are positive integers since a nonzero polynomial cannot vanish on the whole support. For an interval centered at $w$ use the monic basis $1$ and $2a^j T_j((x-w)/(2a))$ for $j\ge1$, where $T_j(\cos\theta)=\cos(j\theta)$. Hadamard's inequality gives
+$$0<D_n\le m_0^n 4^{n-1}a^{n(n-1)}$$
+For every finite $S'\subset S$, compare $\sum_{p\in S'}v_p(D_n)\log p\le\log D_n$ with Lemma~\ref{p:integral} and Proposition~\ref{p:hankel}. Divide by $n^2$ and take the lower limit, then the supremum over $S'$.
+
+Pulling back a realization under an invertible affine change preserves finite order and gives a compact set $u+b\mathcal O_{K_p}$. Its nonempty intersection with the unit ball is a translate of $b\mathcal O_{K_p}\cap\mathcal O_{\mathbb C_p}$. The latter is $b\pi^j\mathcal O_{K_p}$ with $\pi$ a uniformizer and $j=\max(0,\lceil-e_p v_p(b)\rceil)$. The ball has energy $v_p(b)+j/e_p+1/(e_p(q_p-1))\ge1/(e_p(q_p-1))$, as required.
+\end{proof}
+
+In particular an infinite support in an interval of length $4$ precludes even a single compact finite-order realization, regardless of the field of definition. For $K_p=\mathbb Q_p$ the primes in Theorem~\ref{p:budget} have relative natural density $0$. Indeed on $p\le x$ the weight $\log p/(p-1)$ is at least $\log x/(x-1)$. Applying this to tails of the convergent sum gives $\#\{p\le x:p\in S\}=o(x/\log x)$, which suffices by the prime number theorem.
+
+{\samepage
+\begin{example}
+Consider the main character $\chi=\sum_i u_{ii}$ of $O_N^+$ for $N\ge2$ or of $S_N^+$ for $N\ge4$. Its Haar law is the semicircle law $\gamma_1$ or the free Poisson law $\pi_1$, respectively. Both have integer moments and infinite support in an interval of length $4$. Theorem~\ref{p:budget} excludes a finite-order realization on every compact set at every prime, since each nonempty compact subset of the valuation ring has strictly positive energy. An invertible affine change gives the same obstruction by pulling back the local functional. This proof uses neither moment series.
+\end{example}
+\par}
+
+\section{Finite spectra and free sums}
+For a real compactly supported positive measure of nonzero mass with integer moments, let $S_{\rm dil}$ and $S_{\rm aff}$ be the sets of primes admitting, respectively, a nonzero dilation or an invertible affine change with a finite-order realization on $\mathbf Z_p$. All changes are allowed over $\mathbb C_p$.
+
+{\samepage
+\begin{proposition}\label{p:finite}
+For finite support $A$, form the fields
+$$L_{\rm dil}=\mathbb Q(x/y:x,y\in A,\ y\ne0),\qquad L_{\rm aff}=\mathbb Q((x-z)/(y-z):x,y,z\in A,\ y\ne z)$$
+An empty list generates $\mathbb Q$. Both fields are finite Galois over $\mathbb Q$, and $S_*$ consists exactly of primes splitting completely in $L_*$. Order $0$ suffices. The relative natural density is $1/[L_*:\mathbb Q]$.
+\end{proposition}
+\par}
+
+\begin{proof}
+For $d=\#A$, the monic polynomial of degree $d$ vanishing on $A$ is uniquely determined by orthogonality to $1,x,\ldots,x^{d-1}$ since $D_d>0$. Thus it has rational coefficients, the $2$ sets of generators are Galois stable, and the masses are algebraic by Vandermonde inversion. Embed the resulting splitting field in $\mathbb C_p$. The Cauchy transform has a simple pole with nonzero residue at each embedded atom. By the D-finite criterion of Section~\ref{p:adelic} all transformed atoms must belong to $\mathbf Z_p$. Their indicated ratios therefore belong to $\mathbb Q_p$. Conversely, if the ratios belong to $\mathbb Q_p$, divide by one nonzero atom in the dilation case, or subtract one atom and divide by a nonzero difference in the affine case. The exceptional singleton cases are immediate. Multiplication by a power of $p$ clears all denominators and the transformed finite measure works. A finite Galois extension embeds in $\mathbb Q_p$ exactly at its completely split primes, since one completion then has local degree $1$. The density follows by Chebotarev \cite{Neukirch}.
+\end{proof}
+
+The $2$ splitting fields can differ. For instance, the probability measure assigning mass $1/2$ to each of $1+\sqrt2$ and $1-\sqrt2$ has integer moments by the binomial theorem. All ratios of differences with common base point are rational, so an affine change works at every prime. The quotient $(1+\sqrt2)/(1-\sqrt2)=-3-2\sqrt2$ generates $\mathbb Q(\sqrt2)$. Dilations work exactly at the primes splitting completely in this field.
+
+We now apply Theorem~\ref{p:budget} to the main character laws of \cite{GL}. Consider a discrete group $\Gamma_N$ generated by involutions $a_1,\ldots,a_N$. For $\sigma\in S_N$ take the walk on $\Gamma_N$ with steps $g\to a_i g$ for $\sigma(i)=i$. With $\lambda$ the left regular representation, its operator and its return counts are
+$$B_\sigma=\sum_{i:\,\sigma(i)=i}\lambda(a_i),\qquad r_j(\sigma)=\langle B_\sigma^j\delta_1,\delta_1\rangle$$
+Thus $r_j(\sigma)$ counts words of length $j$ in the fixed letters whose product is the identity. The average of the spectral measures at $\delta_1$ is a probability measure with moments
+$$m_j=\frac1{N!}\sum_{\sigma\in S_N}r_j(\sigma)$$
+We consider the easy families of \cite{GL} defined by relations among involutions which are preserved by all maps of the letters, including identifications. With $\Gamma_N$ the diagonal group, we have $m_j=h(\chi^j)=\dim Fix(u^{\otimes j})$, with $h$ the Haar functional and $\chi=\sum_i u_{ii}$.
+
+{\samepage
+\begin{corollary}\label{p:easyinf}
+For such an easy family, if $\Gamma_N$ is infinite, then
+$$\sum_{p\in S_{\rm dil}}\frac{\log p}{p-1} \le\sum_{p\in S_{\rm aff}}\frac{\log p}{p-1}\le\log(N/2)$$
+Both sets are empty for $N=2$. For $N=3$ neither set contains $2$ or $3$. More generally $N/2$ may be replaced by $R/2$ where $R$ is the maximum of the walk operator norms in \cite{GL}.
+\end{corollary}
+\par}
+
+\begin{proof}
+The moments of $\chi$ are integers by the fixed-space description in \cite{GL}. Their real law is the average of the spectral laws at the identity of sums of at most $N$ involutive translations, hence is supported in $[-R,R]\subset[-N,N]$. The identity permutation gives the walk $B=B_{id}$ with all generators. The vectors $\delta_1,B\delta_1,\ldots,B^k\delta_1$ are independent for every $k$. Indeed there are group elements of each word length in an infinite finitely generated group, by finiteness of balls and prefixes of geodesics. At distance $j$ the vector $B^j\delta_1$ has a positive entry where all lower powers vanish. Thus the spectral law of this walk has infinite support, which persists in the positive average. Now apply Theorem~\ref{p:budget}.
+\end{proof}
+
+Together with Proposition~\ref{p:finite} this gives a density dichotomy without D-finiteness. The same estimates apply to any self-dual generator covered by \cite{GL} with a compact real spectral law. They do not exclude an individual prime whose weight fits the bound in Corollary~\ref{p:easyinf}. For free sums, alternating words play the role of geodesics in proving that the spectral support is infinite.
+
+{\samepage
+\begin{corollary}
+Let $X_1,\ldots,X_r$ be free self-adjoint variables with compact real probability laws $\mu_1,\ldots,\mu_r$ and integer moments. If at least $2$ laws are nonconstant and $\mu_1\boxplus\ldots\boxplus\mu_r$ has spectral width $W$, then
+$$\sum_{p\in S_{\rm aff}(\sum X_i)}\frac{\log p}{p-1}\le\log(W/4)$$
+Here the width is the length of the smallest interval containing the support of the sum.
+\end{corollary}
+\par}
+
+\begin{proof}
+Every mixed moment is integral. Combine adjacent equal indices into powers, center each power and expand. The fully centered alternating term vanishes, and all other terms reduce the number of blocks. In the Hilbert space of the free product state, centered alternating words of different index strings are orthogonal, and the squared norm of such a word is the product of squared norms of its letters. Both facts follow by multiplying one reversed adjoint word by the other and successively splitting matching inner pairs into their means and centered parts. A mismatch gives a centered alternating product. Choose $2$ indices of nonzero variance. The component of $(\sum X_i)^k$ in the alternating string of these indices of length $k$ is the product of the corresponding centered letters, of nonzero norm. Lower powers have zero component there. Hence all powers are linearly independent and the real law has infinite support. Compactness also follows by using the free product representation of the bounded multiplication operators on the individual laws. Apply Theorem~\ref{p:budget}.
+\end{proof}
+
+\section{Capacity and extremal polynomials}
+The Fekete-Szeg\H{o} theorem with splitting conditions of Rumely \cite{Rumely} concerns algebraic numbers with conjugates in prescribed adelic neighborhoods. At the real place, let $H$ be compact with at most countably many components and $d(H)>1$. Smith \cite{Smith} characterizes the probabilities $\mu$ on $H$ which are weak limits of the uniform distributions on the roots of distinct monic irreducible integer polynomials with all roots in $H$. His criterion is
+$$\int_H\log|Q(x)|\,d\mu(x)\ge0\qquad(0\ne Q\in\mathbb Z[x])$$
+For the application to traces see also Serre's appendix to Aguirre and Peral \cite{AP}.
+
+If $\alpha_1,\ldots,\alpha_d$ are the roots of such a polynomial, then $\sum_i\alpha_i^n$ is an integer, whereas the average can have denominator $d$. Here we prescribe the mass and the exact support of a single measure with all its moments integral. We allow constraints at infinitely many primes.
+
+Let $H\subset\mathbb R$ be infinite and compact and use its transfinite diameter
+$$d(H)=\lim_{n\to\infty}d_n(H),\qquad d_n(H)=\max_{x_i\in H} \left|\prod_{1\le i<j\le n}(x_j-x_i)\right|^{2/(n(n-1))}$$
+The sequence for $n\ge2$ decreases, by multiplying the inequalities obtained by deleting one point at a time. In Theorem~\ref{p:budget} one can replace $a$ by $d(H)$ if the real support lies in $H$. Indeed the real squared Vandermonde integral gives $n!D_n\le m_0^n d_n(H)^{n(n-1)}$. Thus an infinite support of this kind requires $d(H)>0$. We first establish the polynomial estimates for the converse construction.
+
+{\samepage
+\begin{lemma}\label{p:orderpoly}
+Let $E\subset\mathcal O_K$ be infinite compact in a finite extension $K/\mathbb Q_p$. There are monic polynomials $P_n\in\mathcal O_K[x]$ of degree $n$ with smallest possible supremum norm on $E$ among monic polynomials of degree $n$ over $C$. Set $p^{-w_E(n)}=\|P_n\|_E$. Then
+$$w_E(n)\le n c(E)\quad(n\ge1),\qquad \lim_{n\to\infty}w_E(n)/n=c(E)$$
+For a $C$-linear functional on polynomials, boundedness on $E$ is equivalent to boundedness of $p^{w_E(n)}|\Lambda(P_n)|$.
+\end{lemma}
+\par}
+
+\begin{proof}
+We recall the valuation ordering of Bhargava \cite{Bhar} and the factorial interpretation of capacity \cite{Chab}. Choose $x_0\in E$, put $P_0=1$, and successively maximize $|P_n(x)|$ on $E$ at $x_n$, where $P_n(x)=\prod_{i<n}(x-x_i)$. The polynomials $P_n/P_n(x_n)$ have norm $1$ and their evaluation matrix on the chosen points is triangular with diagonal one and entries of absolute value at most $1$. Thus every polynomial expanded in this basis has norm exactly the maximum of the absolute values of its coefficients. This proves extremality and the boundedness test, using polynomial density from Section~\ref{p:adelic}.
+
+Multiplying monic polynomials shows $w_E$ is superadditive. Therefore $w_E(n)/n$ tends to its supremum, possibly infinite, by writing $n$ as multiples of a fixed index plus a remainder. A determinant in the monic basis shows that the least sum of pair valuations for $n$ points of $E$ is $\sum_{i<n}w_E(i)$, attained at the chosen points. Twice this sum divided by $n(n-1)$ has the same limit as $w_E(n)/n$. Its lower limit is at least $c(E)$ by the truncated-energy estimate in Proposition~\ref{p:hankel}. If $c(E)$ is finite, sampling $n$ independent points with the minimizing real probability gives expected average pair valuation $c(E)$, proving the opposite inequality.
+\end{proof}
+
+At the real place we need a polynomial which changes a single moment while leaving all the earlier ones fixed. Its norm controls the size of the correction compatible with positivity.
+
+{\samepage
+\begin{lemma}\label{p:realpoly}
+If $d(H)>0$ there is a real probability $\eta$ of full support on $H$ and there are real polynomials $U_n$ of degree $n$ for $n\ge1$ with
+$$\int x^jU_n(x)\,d\eta(x)=\begin{cases}
+0&0\le j<n,\\1&j=n,\end{cases}\qquad
+\|U_n\|_H\le C_H(n+1)^4 d(H)^{-n}$$
+For $H=[b-2a,b+2a]$ one has $d(H)=a$ and the bound $a^{-n}$ suffices.
+\end{lemma}
+\par}
+
+\begin{proof}
+Use the Fekete point construction of a Bernstein-Markov measure as in \cite{BLPW}. For each $n\ge1$ put mass $c_0(n+1)^{-3}$ at each of $n+1$ points maximizing the Vandermonde. Choose $c_0>0$ small enough to leave positive mass to distribute on a countable dense subset. The Lagrange polynomials for this array have norm at most $1$ by replacing one point in the determinant. Interpolation and Cauchy-Schwarz give, for $\deg P\le n$,
+$$\|P\|_H\le c_0^{-1/2}(n+1)^2\|P\|_{L^2(\eta)}$$
+Every monic $P$ of degree $n$ has $\|P\|_H\ge d(H)^n$. Indeed for $m$ points compute the Vandermonde with the monic columns $x^rP^k$ indexed by $0\le kn+r<m$, $0\le r<n$. Its maximum is at most $m!\max(1,\|x\|_H)^{m(n-1)} \|P\|_H^{\sum_{j<m}[j/n]}$. Raise to $2/(m(m-1))$ and pass to the limit. Take $P$ monic orthogonal to degrees below $n$ and put $U_n=P/\|P\|_{L^2(\eta)}^2$. The $2$ estimates prove the claim with $C_H=c_0^{-1}$.
+
+On the interval, take $x=b+2a\cos\theta$, $d\eta=d\theta/\pi$ in this parametrization, $0\le\theta\le\pi$, and $U_n(x)=a^{-n}\cos(n\theta)$. The extreme Fourier coefficients of $x^n$ are $a^n$, proving the identities. The monic Chebyshev polynomials have norm $2a^n$, so $d(H)\le a$ by the monic bound. Conversely the Gram determinant for $\eta$ is $2^{m-1}a^{m(m-1)}$ in size $m$, by orthogonality of these monic polynomials. The real Vandermonde bound gives $d(H)\ge a$.
+\end{proof}
+
+\section{Real and local supports}
+Fix an infinite compact $H\subset\mathbb R$. The choice of local supports in finite extensions can control the least fields of realization.
+
+{\samepage
+\begin{theorem}\label{p:construct}
+For each prime $p$ in any set $S$ choose a finite Galois extension $K_p/\mathbb Q_p$ and a nonempty Galois-stable compact set $E_p\subset\mathcal O_{K_p}$. Suppose
+$$A=\prod_{p\in S}p^{c(E_p)}<d(H)\quad\text{or}\quad A=d(H)\text{ and }S\text{ is infinite}$$
+Then for every sufficiently large positive integer $M$ there is a positive real measure of mass $M$, with support exactly $H$ and all moments in $\mathbb Z$, such that
+\begin{enumerate}
+\item at each $p\in S$ these moments have a bounded realization with support exactly $E_p$,
+\item at each $p\notin S$ they have no compact realization of finite order, even over $\mathbb C_p$.
+\end{enumerate}
+For any $H$ as above every integer $M>1/(2(d(H)-1))$ works. If $S\ne\emptyset$ the moment series is not D-finite.
+\end{theorem}
+\par}
+
+\begin{proof}
+We construct the integer moments one at a time, with $2$ choices available at each sufficiently large index. The first step explains which local congruences are sufficient, the second selects integers meeting the real bounds, and the third forces the exact supports.
+
+\smallskip\noindent
+\emph{Local congruences.} Fix $p\in S$, temporarily suppressing subscripts. Let $F$ be the support of the unique minimizing probability in the energy formula of Section 3. It is Galois stable by uniqueness. We have $c(F)=c(E)$ and $c(F')>c(F)$ for every nonempty proper closed $F'\subset F$, again by attainment and uniqueness. As the energy is finite, the minimizing probability has no atoms, so $F$ is infinite.
+
+To include any part outside $F$, choose a bounded measure $\tau$ by summing point masses over a sequence of distinct Galois orbits dense in $E-F$, with weight $p^j$ at every point of the $j$-th orbit, $j\ge1$. Use the empty sum if appropriate. Such a finite or countable list exists by separability. The series converges in norm, its moments $t_n$ are in $\mathbf Z_p$ by invariance, and it has full support relative to $E-F$. In fact any clopen ball in the complement meeting the list contains a smaller clopen ball isolating a single point from all the orbits up to its own index. The later terms have strictly smaller norm. We realize $m_n-t_n$ by a measure on $F$.
+
+Choose a $\mathbf Z_p$-linear projection $T:\mathcal O_K\to\mathbf Z_p$ fixing $1$. It exists since $1$ is primitive in this finite free module. Extend it by $\mathbb Q_p$-linearity. We lift $m_n-t_n$ to $z_n\in\mathcal O_K$ with $T(z_n)=m_n-t_n$. Before a fixed starting index $N_p$ take $z_n=m_n-t_n$. Thereafter write the polynomials of Lemma~\ref{p:orderpoly} for $F$ as $P_n=x^n+\sum_{j<n}u_{nj}x^j$. Set
+$$y_n=-\sum_{j<n}u_{nj}z_j,\qquad k_p(n)=\lceil w_F(n)\rceil,\qquad m_n= t_n+T(y_n)\ (p^{k_p(n)})$$
+This last condition involves only the new integer and earlier data. Once imposed, the choice $z_n=y_n+(m_n-t_n-T(y_n))$ satisfies $v(z_n-y_n)\ge w_F(n)$. Thus the functional with moments $z_n$ is bounded on $F$ by Lemma~\ref{p:orderpoly}, since the finitely many initial values cause only a finite bound.
+
+To descend these moments, express $T(z)={Tr}_{K/\mathbb Q_p} (\gamma z)$ by nondegeneracy of the trace pairing. For each $\sigma\in Gal(K/\mathbb Q_p)$ the moments $\sigma(z_n)$ admit the same bound on $F$. Indeed apply a lift of $\sigma$ to an isometric automorphism of $\mathbb C_p$ to the polynomial inequality, using $\sigma F=F$. Summing the resulting functionals with coefficients $\sigma(\gamma)$ realizes $m_n-t_n$ on $F$. Denote this bounded measure by $\lambda$. The trace need not be normalized by a unit and no tameness assumption is needed.
+
+\smallskip\noindent
+\emph{Real bounds.} For $A<d(H)$ fix $A<B<d(H)$ and choose $n_0$ sufficiently large. Select the integers $N_p\ge n_0$ tending to infinity with $p$ so that $\sum_{p\in S}(\log p)/N_p<\log(B/A)$, by assigning a summable positive allowance to each prime. At index $n\ge n_0$ the active congruences by the Chinese remainder theorem specify one residue class modulo
+$$D(n)=\prod_{\substack{p\in S\\N_p\le n}}p^{k_p(n)}\le B^n$$
+Indeed $k_p(n)\le n c(E_p)+1$, with the extra $\log p$ in the logarithm at most $n(\log p)/N_p$. This handles even infinitely many ramified local fields.
+
+At equality enumerate the primes of $S$ as $p_1,p_2,\ldots$. For every $i$ the unused tail $R_i=\sum_{j>i}c(E_{p_j})\log p_j$ is strictly positive, since the energy of every prescribed compact set is positive. Choose increasing starting indices $N_{p_i}$, with $N_{p_1}=n_0$ sufficiently large, so that
+$$nR_i\ge\sqrt n+\sum_{j=1}^i\log p_j\qquad(n\ge N_{p_i})$$
+Whenever exactly the first $i$ primes are active this gives $D(n)\le d(H)^n\exp(-\sqrt n)$. Every prescribed prime becomes active after finitely many steps. The bounds on the finitely many earlier local moments can depend on that prime.
+
+Write $B_n=B^n$ in the strict case and $B_n=d(H)^n\exp(-\sqrt n)$ at equality. Start at $m_0=M$. Construct a real density $M+\sum_{n\ge1}\varepsilon_n U_n$ with respect to $\eta$ of Lemma~\ref{p:realpoly}. Let $u_n$ be the $n$-th moment of the partial density through degree $n-1$. For $1\le n<n_0$ take $m_n$ a nearest integer to $u_n$. For $n\ge n_0$ take either of $2$ consecutive elements of the specified residue class bracketing $u_n$, using $u_n$ itself as one endpoint in case of equality. Set $\varepsilon_n=m_n-u_n$. These choices give
+$$\sum_{n\ge1}|\varepsilon_n|\|U_n\|_H \le \tfrac12\sum_{1\le n<n_0}\|U_n\|_H+ \sum_{n\ge n_0}B_n\|U_n\|_H <M$$
+for any $M>\tfrac12\sum_{n\ge1}\|U_n\|_H$ by taking $n_0$ large enough at the outset. At equality the summability follows from $\sum_n(n+1)^4\exp(-\sqrt n)<\infty$. For an interval the sufficient bound is $1/(2(a-1))$. Thus the density converges uniformly to a strictly positive function. The defining identities of $U_n$ make the $n$-th moment exactly $m_n$, unaffected by later terms.
+
+For the stated mass bound on an arbitrary compact $H$, put $a=d(H)>1$. On polynomials of degree at most $n$, the functional extracting the coefficient of $x^n$ has norm at most $a^{-n}$ for the supremum norm on $H$, by the monic bound in Lemma~\ref{p:realpoly}. Hahn-Banach and the Riesz representation theorem give a real signed measure $\rho_n$ on $H$ with this action and total variation at most $a^{-n}$. Thus it corrects a single moment just as $U_n\eta$ does. Put $L_n=1/2$ before $n_0$ and $L_n=B_n$ thereafter. By increasing $n_0$ we have
+$$\sum_{n\ge1} L_n\|\rho_n\|\le\sum_{n\ge1} L_n a^{-n}<M$$
+whenever $M>1/(2(a-1))$. Before any rounding, start with the positive measure $\sum_{n\ge1}L_n|\rho_n|$ plus a positive multiple of a full-support probability on $H$ bringing its mass up to $M$. Apply the same sequential rounding with $\varepsilon_n\rho_n$ as the $n$-th correction. The bound $|\varepsilon_n|\le L_n$ preserves positivity and full support, and convergence is in total variation. Both endpoints of each prescribed residue class remain available. The same argument applies to any deterministic tail bounds $B_n$ with $\sum B_na^{-n}<\infty$.
+
+\smallskip\noindent
+\emph{Exact supports and excluded primes.} For each $p\in S$ and each proper nonempty relative clopen ball $J\subset F$ reserve infinitely many steps after $N_p$. At such a step take the monic polynomial $Q_n$ of Lemma~\ref{p:orderpoly} for $F'=F-J$. This nonempty set is infinite since the minimizing probability on $E$ is nonatomic and has support $F$. The $2$ possible values of $\lambda(Q_n)$ computed from the moments $m_j-t_j$ differ by $D(n)$, because the leading coefficient is one. Choose an endpoint with $v_p(\lambda(Q_n))\le k_p(n)$. If $\lambda$ vanished on $J$, then
+$$v_p(\lambda(Q_n))\ge w_{F'}(n)-\log_p\|\lambda\|$$
+This contradicts $w_{F'}(n)/n\to c(F')>c(F)$ along these indices. Consequently $\lambda$ has full support on $F$. The sum $\lambda+\tau$ has full support on $E$. Any relatively open neighborhood meeting $E-F$ contains a smaller open set there on which $\tau$ is nonzero and $\lambda$ vanishes. A neighborhood contained in $F$ is handled by $\lambda$ alone.
+
+For each $p\notin S$ and each eventually periodic sequence over $\mathbb F_p$ reserve one step to disagree with its $n$-th entry modulo $p$, possible since $p\nmid D(n)$. All these requirements can be assigned disjoint steps by enumeration, since there are only countably many relative balls and eventually periodic words. At unused steps choose either endpoint. Lemma~\ref{p:integral} now excludes every compact finite-order realization at $p\notin S$.
+
+Finally the real Hankel determinants never vanish, so the series is not rational over any characteristic-zero field, since a constant-coefficient recurrence would bound the Hankel rank. For $S\ne\emptyset$, D-finiteness would give a contradiction by the D-finite criterion of Section~\ref{p:adelic} at a prime of $S$. Here D-finiteness of a rational-coefficient series descends to $\mathbb Q$ by taking a linear dependence among finitely many monomial multiples of its derivatives, whose coefficient matrix is rational.
+\end{proof}
+
+Taking whole valuation rings as the local supports lets us prescribe the smallest fields of realization.
+
+{\samepage
+\begin{corollary}\label{p:localfields}
+For any prescribed finite Galois extensions $K_p/\mathbb Q_p$, $p\in S$, with residue cardinalities $q_p$ and ramification indices $e_p$, the condition
+$$\prod_{p\in S}p^{1/(e_p(q_p-1))}<a$$
+suffices, as does equality when $S$ is infinite, for a positive real measure with integer moments and support $[-2a,2a]$ as in Theorem~\ref{p:construct} with the following property. At $p\in S$ an invertible affine change has a finite-order realization on $\mathcal O_L$ for a finite extension $L/\mathbb Q_p$ inside $\mathbb C_p$ exactly when $K_p\subset L$. At $p\notin S$ even arbitrary compact sets are excluded.
+\end{corollary}
+\par}
+
+\begin{proof}
+Use $E_p=\mathcal O_{K_p}$ and the energy formula for a local ball in Section 3. If the original moments can also be realized at finite order on a compact set $J$, then $J$ contains $E_p$. Indeed on $E_p\cup J$ approximate the product of a polynomial and the indicator of any clopen ball disjoint from $J$ as in Lemma~\ref{p:cutoff}. The measure on $E_p$ vanishes on these tests by equality on polynomials, contradicting full support if such a ball meets $E_p$. For the affine change this gives $u+b\mathcal O_{K_p}\subset\mathcal O_L$, $b\ne0$. Testing zero and one yields $u,b\in L$, hence $K_p\subset L$. The converse is immediate.
+\end{proof}
+
+For example, take $K_p=\mathbb Q_p$ for $p\in S$. The admissible primes are exactly $S$, even allowing arbitrary affine changes and finite order on $\mathbf Z_p$. For $S=\{2\}$ mass $1$ works at every $a>2$. Alternatively take the unramified quadratic extension at \emph{every} prime. The product converges since $\sum_p(\log p)/(p^2-1)<\infty$. For sufficiently large $a$ we obtain a single real probability law with integer moments admitting bounded realizations over all the quadratic unramified rings but none of finite order on any $\mathbf Z_p$ after affine change.
+
+{\samepage
+\begin{example}
+Take $H=[-10,10]$ and the integer rings of $\mathbb Q_2(\sqrt2)$ and $\mathbb Q_3(\sqrt2)$. At $2$ the field is ramified of degree $2$, and at $3$ it is unramified of degree $2$. Thus $a=5$ and the required product is $2^{1/2}3^{1/8}<5$. The construction allows mass $1$. To illustrate the simultaneous choice, take the projections $T(x+y\sqrt2)=x$ and start the congruences at degree $6$. For the valuation orderings use digits $0,1$ in powers of $\sqrt2$ at $2$, and digits $r+s\sqrt2$, $0\le r,s<3$, in powers of $3$ at $3$, listing the latter digits by $r+3s$. In these orderings each initial segment distributes the nodes among residue classes at every level with counts differing by at most $1$. Hence the next node minimizes the valuation sum, with
+$$w(n)=\frac1e\sum_{j\ge1}[n/q^j]$$
+for the respective ramification index $e$ and residue cardinality $q$. Choose the lower endpoint at even degrees and the upper one at odd degrees for this finite check. If $u_n$ is the real moment before correction and $D(n)$ the modulus of the local conditions, the first choices give
+$$\begin{array}{|c|r|r|r|r|}\hline
+n&u_n&D(n)&m_n&m_n-u_n\\ \hline
+6&312500&4&312498&-2\\
+7&0&4&4&4\\
+8&27343350&16&27343350&0\\
+9&900&48&936&36\\ \hline
+\end{array}$$
+for the first $4$ corrected moments. The program \texttt{moments4.py} checks the choices through degree $96$ with integer pairs for the local arithmetic. This illustrates the lifting and real bounds. Exact supports and the exclusions at other primes use the infinite sequence of reserved steps in the proof.
+\end{example}
+\par}
+
+There is more room at equality when the monic polynomials are large at the real place. Write
+$$t_n(H)=\min\{\|P\|_H:P\text{ monic of degree }n\},\qquad W_n(H)=t_n(H)/d(H)^n$$
+for the monic minimum and its Widom factor, with $d(H)>0$. Existence of a minimizer follows by interpolation at any $n+1$ distinct points.
+
+{\samepage
+\begin{theorem}[The minimum capacity with bounded local measures]\label{p:widom22}
+Let $S$ be finite and nonempty, with the local data of Theorem~\ref{p:construct} and $A<\infty$. The minimum real capacity among infinite compact supports of positive real measures with integer moments, these bounded local realizations and positive integer mass $M$ is $A$, for every $M\ge1$. When the real support can be chosen freely, the measure can be atomless on a Cantor set. In (1) we can also require an atomless measure whenever $H$ is perfect. Part (2) allows atoms. All the local support and exclusion assertions of Theorem~\ref{p:construct} hold.
+\begin{enumerate}
+\item For a given real compact $H$ with $d(H)=A$, a sufficient condition for support exactly $H$ is
+$$\sum_{n\ge1}\frac{D_n^*}{t_n(H)}<\infty,\qquad M>\frac12\sum_{n\ge1}\frac1{t_n(H)},\qquad D_n^*=\prod_{p\in S}p^{\lceil w_{F_p}(n)\rceil}$$
+where $F_p$ is the support of the minimizing probability on $E_p$.
+\item Given any compact $H_0$ of capacity $A$ and any open neighborhood $V$ of $H_0$, there is a compact $H$ of capacity $A$ with $H_0\subset H\subset V$ and $H-H_0$ countable for which the conclusion holds whenever $M>\frac12\sum_{n\ge1}1/t_n(H_0)$.
+\end{enumerate}
+\end{theorem}
+\par}
+
+\begin{proof}
+The lower bound is Theorem~\ref{p:budget} in its compact version. Recall that $w_{F_p}(n)\le nc(F_p)=nc(E_p)$, so rounding up costs at most one factor $p$ per prime. In particular $D_n^*\le A^n\prod_{p\in S}p$. For (1) extracting the leading coefficient in degree $n$ has norm exactly $1/t_n(H)$. In the signed measure proof of Theorem~\ref{p:construct} take this norm for $\rho_n$, start all local congruences at a common large $N$ and reserve the variations with multipliers $1/2$ before $N$ and $D_n^*$ thereafter. The total reserved mass is less than $M$ by the $2$ assumptions, so the same rounding and all the reserved steps work.
+
+If $H$ is perfect we can choose atomless extractors arbitrarily close to the same norm. Indeed every nonempty relatively open set carries an atomless probability, by nesting disjoint pairs of compact neighborhoods of decreasing diameters and taking the fair coin measure on the resulting Cantor subset. A countable base gives an atomless probability of full support by mixing. Approximate the positive and negative parts of a minimizing extractor weakly by such probabilities with the appropriate masses on arbitrarily small neighborhoods, using a finite partition of small mesh. The total variation does not increase. To correct the resulting small errors through degree $n$, fix $n+1$ atomless probabilities near distinct points with invertible moment matrix, possible by continuity of the Vandermonde determinant. The correcting coefficients tend to zero. Choose the errors in the norms small enough to keep the strict reserve inequality, and fill the remaining mass with the atomless full-support probability. Total variation convergence preserves absence of atoms.
+
+Here $D_n^*\le C A^n$ with $C=\prod_{p\in S}p$. In particular $\sum_n1/W_n(H)<\infty$ suffices for the first condition. For (2) dilate $H_0$ about zero by $\exp(1/\sqrt n)$ for each sufficiently large $n$. In this dilate retain a finite set on which the monic minimum of degree $n$ is at least $A^n\exp(\sqrt n)/2$. Indeed the full minimum scales by $\exp(\sqrt n)$, and the minima on increasing finite subsets with dense union converge to it. Values at $n+1$ fixed points bound all coefficients, so a subsequence of minimizers gives the assertion by continuity. Adjoin all the retained sets to $H_0$. They eventually lie in any neighborhood of $H_0$, so the resulting set $H$ is compact in $V$ after discarding finitely many initial sets. Adjoining finitely many points to a compact set of positive capacity leaves its capacity unchanged, since in a maximizing Vandermonde only a bounded number of rows involve these points and the extra factors are at most exponential in its size. Thus $d(H)$ is at most the capacity of every closed $\varepsilon$-neighborhood of $H_0$. These capacities decrease to $A$ by first taking the limit of each fixed finite diameter and then its infimum. The claims now follow from (1).
+
+For an atomless realization at every mass, use Alpan's theorem \cite{Alpan22} on orthogonal Widom factors. For any $B\ge1$ there is a real Cantor set $K$, scaled to capacity $A$, whose equilibrium probability $\omega$ satisfies
+$$\|Q_n\|_{L^2(\omega)}\ge B(n+1)^2 A^n\qquad(n\ge1)$$
+for the monic orthogonal polynomials $Q_n$. Indeed $B(n+1)^2$ is subexponential and scaling preserves the factors. The probability is atomless by finite logarithmic energy. Take $\rho_n=Q_n\omega/\|Q_n\|_{L^2(\omega)}^2$. These extract the leading coefficients and have variations bounded in mass by $1/\|Q_n\|_{L^2(\omega)}$. Take $B$ so large that $\sum_n D_n^*\|\rho_n\|<1$. Reserve these variations with multipliers $D_n^*$ starting at $n=1$, and fill the remaining mass with a positive multiple of an atomless full-support probability on $K$, for instance a transported fair coin probability on the Cantor space. The local construction can begin at degree $1$, with $z_0=M-t_0$ at each prime in the notation of Theorem~\ref{p:construct}. Every correction is atomless and the series converges in total variation. For $E_p=\mathbf Z_p$ the resulting local measures even have norm at most one, by the integral initial value and the congruences from degree $1$.
+\end{proof}
+
+We can also approximate a specified interval by these atomless examples. For $I=[u-2A,u+2A]$ and $M>1/(4(A-1))$ there are Cantor supports of capacity $A$ tending to $I$ in Hausdorff distance, with the same local conclusions. To see this take Alpan's set $K$ above scaled to capacity one with $t_k(K)\ge(k+1)^2$ for $k\ge1$, by the lower bound in the probability norm. For large $m$ put
+$$B_m=A\exp(1/\sqrt m),\qquad P_m(x)=2B_m^m T_m((x-u)/(2B_m)),\qquad H_m=P_m^{-1}(A^m K)$$
+with $T_m$ the Chebyshev polynomial of the first kind. The polynomial $P_m$ is monic. The target lies strictly between the $2$ extreme values on the oscillating branches, since $(B_m/A)^m\to\infty$. Thus all $m$ branches are real and disjoint on the target. Each oscillation interval meets the Cantor set $H_m$ and has length at most $2\pi B_m/m$, giving the asserted convergence.
+
+In fact $t_{mk}(H_m)=A^{mk}t_k(K)$. Composition gives the upper bound. For the reverse inequality average a monic polynomial of degree $mk$ over the $m$ preimages of $y$. The result is monic of degree $k$ in $y$. Indeed successive division by $P_m$ gives coefficients of degree less than $m$ in $x$ with top coefficient one in the expansion in powers of $P_m$, and averages of $x^j$ for $j<m$ are constant by Newton's identities. This proves the equality and, on taking roots, $d(H_m)=A$. With $k=\lceil n/m\rceil$ multiply a monic minimizer by $(x-u)^{mk-n}$ to get
+$$t_n(H_m)\ge A^{mk}(k+1)^2/(2B_m)^{mk-n}$$
+Hence the first series of Theorem~\ref{p:widom22}(1) converges for each fixed $m$. For fixed $n$ the minima tend to $t_n(I)=2A^n$ by Hausdorff convergence. For the lower limit, use interpolation at points tending to $n+1$ distinct points of $I$ to bound the coefficients of minimizers, and for the upper limit test the minimizer on $I$. Since $t_n(H_m)\ge A^n$, dominated convergence gives the claimed mass threshold. The perfect case of (1) now applies.
+
+In particular for $S=\{2\}$ and $E_2=\mathbf Z_2$, a probability measure can have support containing $[-4,4]$ and contained in $[-4-\varepsilon,4+\varepsilon]$ for any $\varepsilon>0$, with capacity exactly $2$. Alternatively an atomless probability can have Cantor support arbitrarily close to this interval in Hausdorff distance. For the containing supports we may take as finite sets in (2) the $n+1$ alternating extrema of the dilated monic Chebyshev polynomial. A smaller monic norm on the extrema would give a difference of degree below $n$ changing sign $n$ times. An interval alone has $W_n=2$ for all $n\ge1$. At a single prime with $E_p=\mathbf Z_p$, the ratio $D_n^*/A^n=p^{-s_p(n)/(p-1)}$ is constant on the powers of $p$, so (1) does not settle the exact interval.
+
+For a single prime we can also give an elementary construction with a fixed recursion for all the moments.
+
+{\samepage
+\begin{proposition}[Polynomial inverse images]\label{p:fiber22}
+For every prime $p$ there exists a positive probability of infinite compact real support of capacity $p^{1/(p-1)}$, whose integer moments admit a measure of norm one and full support on $\mathbf Z_p$. Its moments are defined by an integral recursion reducing degree $n$ to degree at most $[n/p]$.
+\end{proposition}
+\par}
+
+\begin{proof}
+Take a sufficiently large positive integer $L$ divisible by $p+1$ and prime to $p$. Set
+$$a_i=Li\quad(0\le i<p),\qquad f(x)=\frac{1}{p}\prod_i(x-a_i),\qquad I=[-L,pL]$$
+Give $a_0$ weight $2/(p+1)$ and each other $a_i$ weight $1/(p+1)$, and denote the first $p$ moments, starting at zero, by $b_j$. They are integers. Define $T$ on polynomials by reducing modulo $\prod_i(x-a_i)-py$ in the variable $x$ and replacing the remaining $x^j$ by $b_j$. Thus $T$ preserves integral coefficients and lowers degree to at most $[n/p]$, by successive substitution of $x^p$. Identify the output variable $y$ with $x$ on iteration.
+
+At $y\in I$ the $p$ inverse points $r_i(y)$ are real and distinct with $r_i(y)/L\to i$ uniformly as $L\to\infty$. Indeed the scaled equation is $\prod_i(z-i)=py/L^p$ with right hand side tending uniformly to zero. All inverse points lie in $I$. The weights solving $\sum_i w_i r_i(y)^j=b_j$ for $0\le j<p$ converge uniformly to the original weights by dividing each equation by $L^j$ and inverting the limiting Vandermonde. Thus $T$ is positive and preserves constants on $I$. For every polynomial $P$, the iterates $T^kP$ stabilize at a constant after finitely many steps. This gives a positive probability functional with integer moments, invariant under $T$ on polynomials. The weighted average on the branches defines a contraction on $C(I)$, so polynomial density extends the functional and its invariance to this space.
+
+At $y\in\mathbf Z_p$ the same polynomial has one root in each residue class by Hensel's lemma. Its Vandermonde determinant is a unit, so all the corresponding weights are $p$-integral. The operator is contractive for the supremum norm there, giving a bounded local measure of norm one by polynomial density.
+
+The real probability has infinite support, since invariance and the strictly positive continuous weights carry every support point to all its $p$ distinct preimages, with disjoint fibers. Its support $H$ is contained in every $f^{-k}(I)$ by invariance. The leading coefficient of $f^k$ is $p^{-(p^k-1)/(p-1)}$, so the monic bound of Lemma~\ref{p:realpoly} gives
+$$d(H)^{p^k}\le pL\,p^{(p^k-1)/(p-1)}$$
+Take roots and use Theorem~\ref{p:budget} for the opposite inequality. Every proper closed subset of $\mathbf Z_p$ has strictly larger energy by the uniqueness of Haar probability as minimizer. This forces full support and also excludes any additional prime by the same budget.
+\end{proof}
+
+The program \texttt{endpoint.py} checks the integral recursion and the falling factorial congruences for several primes.
+
+\section{Symmetry and initial moments}
+The construction so far leaves the early moments free up to the rounding procedure. We give $2$ refinements, first for symmetry with prescribed low moments, then for any given finite list satisfying strict Hankel positivity.
+
+{\samepage
+\begin{corollary}
+Suppose $a>\sqrt3$ and the product in Corollary~\ref{p:localfields} is less than $a$, or equals $a$ with $S$ infinite. Its real measure can be chosen symmetric, of mass $1$, with $m_2=1$ and either $m_4=3$ or $m_4=4$.
+\end{corollary}
+\par}
+
+\begin{proof}
+Use the variable $y=x^2$. For $E=\mathcal O_K$ and $E^{(2)}=\{x^2:x\in E\}$ one has $c(E^{(2)})=2c(E)$. Indeed the image of Haar probability has energy $2c(E)$ since $v(x^2-z^2)=v(x-z)+v(x+z)$. Conversely any real probability on $E^{(2)}$ lifts to a symmetric probability by averaging on the square-root fibers. The same identity gives the lower bound. This averaging takes continuous functions to continuous functions because the square map is a continuous surjection from a compact space onto a Hausdorff space.
+
+Apply the construction of Theorem~\ref{p:construct} to the sets $E_p^{(2)}$ and to $[0,4a^2]$ of transfinite diameter $a^2$. To enforce the first $3$ $y$-moments $1,1,h$ with $h=3$ or $4$, write $\eta$ for the interval probability of Lemma~\ref{p:realpoly}, whose first $2$ positive moments are $2a^2,6a^4$. Put
+$$c=\frac{1}{4a^4},\qquad r=1-\frac{1}{2a^2},\qquad s=h-\frac32$$
+Start with the positive measure
+$$c\eta+(1-c-r^2/s)\delta_0+(r^2/s)\delta_{s/r}$$
+Indeed $r>5/6$, $s\in[3/2,5/2]$, $s/r<4a^2$ and $c+r^2/s<1$. Its prescribed moments follow directly. Begin the real corrections at $n=3$, leaving the $2$ point masses fixed. They preserve the $3$ moments. The total norm of the corrections to the density with respect to $\eta$ can be made strictly less than $c$, since
+$$\frac12\sum_{n\ge3}a^{-2n} =\frac{1}{2a^4(a^2-1)}<c$$
+and the congruences may start arbitrarily late. This gives a measure of full interval support with all required local conclusions in $y$.
+
+Lift back by the symmetric square-root average at the real place and at each $p\in S$. For $p=2$ the averaging operator still has finite norm. The lifted moments of odd index vanish and those of even index are the prescribed $y$-moments. The lifted measures have full support. Indeed their supports are invariant under sign and have image the whole support downstairs, since their pushforwards are the original measures. Every nonempty fiber is a single sign orbit. The proof of Corollary~\ref{p:localfields} applies to the lifted local supports. At any excluded prime a compact finite-order realization would push forward under squaring by Lemma~\ref{p:push}, a contradiction.
+\end{proof}
+
+If we let the supporting interval grow, we can keep a whole finite list of initial moments without imposing symmetry.
+
+{\samepage
+\begin{proposition}
+Fix the local data of Theorem~\ref{p:construct} with $A<\infty$. Let integers $m_0,\ldots,m_{2k}$ have a positive definite Hankel matrix $(m_{i+j})_{0\le i,j\le k}$. For all sufficiently large $a$ they extend to a sequence with all the support and exclusion conclusions of that theorem for $H=[-2a,2a]$.
+\end{proposition}
+\par}
+
+\begin{proof}
+Let $\eta_a$ be the interval probability of Lemma~\ref{p:realpoly}. Subtract from the given moments those of $\varepsilon a^{-2k}\eta_a$, with $\varepsilon>0$ small and fixed. For $a\ge1$ the perturbation of each entry is at most $2^{2k}\varepsilon$. Choose $\varepsilon$ so that the new Gram matrices stay uniformly positive definite.
+
+The residual data have positive representing measures with uniformly bounded support. In the space of real polynomials of degree at most $k$ with the residual Gram matrix, extend multiplication by $x$ on degrees less than $k$ to a self-adjoint operator $L$. Explicitly the entries $\langle Lx^i,x^j\rangle$ are the residual moments of index $i+j+1$ except for $i=j=k$, where we set the entry to zero. This defines $L$ with uniformly bounded norm, since the forms are bounded in a fixed basis and the Gram matrices are uniformly positive definite. The spectral measure at $1$ has the residual moments through $2k$, since $L^i1=x^i$ for $0\le i\le k$. Its support lies in $[-2a,2a]$ for sufficiently large $a$.
+
+Add back $\varepsilon a^{-2k}\eta_a$ and start the corrections of Theorem~\ref{p:construct} at degree $2k+1$. Their initial rounding bound is $a^{-2k}/(2(a-1))<\varepsilon a^{-2k}$ for large $a$. Starting the active congruences sufficiently late keeps the full density correction below $\varepsilon a^{-2k}$. The local construction is unchanged, since the initial moments are arbitrary integers.
+\end{proof}
+
+In particular every fixed initial segment of the moments in Corollary~\ref{p:easyinf} can be kept if the real support interval may grow. This does not keep the original bound $N$ on the operator norm. The construction gives no diagonal group realizing these moments as in \cite{GL}.
+
+We can retain an arbitrary strictly positive initial Hankel matrix at the least capacity if we allow the convex hull of the support to grow.
+
+{\samepage
+\begin{corollary}\label{p:prefixcap22}
+For the finite local data of Theorem~\ref{p:widom22}, every integer list $m_0,\ldots,m_{2k}$ with positive definite Hankel matrix extends to integer moments of a positive measure with infinite compact real support of capacity exactly $A$. We can impose all the local support and exclusion conditions of Theorem~\ref{p:construct}.
+\end{corollary}
+\par}
+
+\begin{proof}
+Fix a compact $H$ of capacity $A$ satisfying $\sum_n D_n^*/t_n(H)<\infty$, for instance the enlargement of an interval in Theorem~\ref{p:widom22}. For $n>2k$ we need signed measures $\rho_n$ extracting the leading coefficient through degree $n$ so that
+$$\sum_{n>2k}D_n^*\int(1+|x|^{2k})\,d|\rho_n|(x)$$
+is arbitrarily small. First take the entire tail starting at a sufficiently large $N$ on $H$ with norms $1/t_n(H)$. This part is small by compactness and summability. For each of the finitely many remaining degrees start with any extractor on $n+1$ distinct real points, dilate the points by $R$ and multiply the weights by $R^{-n}$. The cost is $O(R^{2k-n})$, tending to zero. All added points together form a finite set.
+
+Reserve the positive measure $\sum_{n>2k}D_n^*|\rho_n|$ and a small positive multiple of a full-support probability on $H$. By the estimate the residual initial Hankel matrix is still positive definite. Use the finite spectral construction just given to represent it, and add this finite measure to the reserve. Apply the corrections from degree $2k+1$ on, with all local congruences starting there. The finite initial values affect only the finite local bounds. The resulting positive measure still has $H$ in its support and can add only finitely many points. Its capacity is therefore $A$.
+\end{proof}
+
+For example we can fix $1,0,1,0,3$ at the start, even with $S=\{2\}$ and $E_2=\mathbf Z_2$. The capacity conclusion alone does not bound the real operator norm.
+
+\section{Equality with prescribed orders}
+The product bound can be attained on $\mathbf Z_p$ when positive orders are allowed. We give the needed polynomial version of the Mahler coefficient estimates for differentiable functions, a topic treated more generally in \cite{Nagel}.
+
+{\samepage
+\begin{lemma}\label{p:mahlerorder}
+Suppose $\Lambda$ is a polynomial functional, with $b_n=\Lambda(\binom{x}{n})$. The condition $|b_n|=O((n+1)^h)$ is equivalent to order at most $h$ on $\mathbf Z_p$. Moreover, if $\Lambda$ has some finite order there, any realization of order $r$ on any compact $J\subset C$ implies $|b_n|=O((n+1)^r)$.
+\end{lemma}
+\par}
+
+\begin{proof}
+Let $\Delta f(x)=f(x+1)-f(x)$ and abbreviate $\|f\|_{\mathbf Z_p,r}$ to $\|f\|_r$. We claim for $r,n\ge1$ that
+$$\|\Delta^n f\|_{r-1}\le p^{-[\log_p n]}\|f\|_r$$
+Indeed, translating a list of nodes by $u\in\mathbf Z_p$ changes each divided difference of order below $r$ by at most $|u|\|f\|_r$. Move one node at a time and use the recursion and symmetry. Set $k=[\log_p n]$. Expand
+$$\Delta^n=\Delta^{n-p^k} \left((1+\Delta)^{p^k}-1- \sum_{i=1}^{p^k-1}\binom{p^k}{i}\Delta^i\right)$$
+Translations and $\Delta$ have norm at most $1$ at fixed order. The first difference in parentheses uses $u=p^k$. For the remaining terms apply induction at $i$ and $v(\binom{p^k}{i})\ge k-v(i)$. This includes the base case $k=0$. For $h\ge1$ and $n\ge h$ split $\Delta^n$ into $h$ blocks of length $[n/h]$ and the remainder. The resulting estimate $|\Delta^nf(0)|\le C_{p,h}(n+1)^{-h}\|f\|_h$ holds for all $n$ after enlarging the constant, also for $h=0$. The finite Newton expansion $f=\sum_n\Delta^nf(0)\binom{x}{n}$ proves sufficiency.
+
+For necessity assume the $2$ realizations in the last assertion. Set $l=[\log_p n]$ for $n\ge1$. On $J\cup\mathbf Z_p$ keep $\binom{x}{n}$ on the balls of radius $p^{-l}$ meeting $\mathbf Z_p$ and set it equal to zero elsewhere. The local Gauss norms are at most $1$. In fact the first $l$ levels in the falling factorial contribute at least $\sum_{i=1}^l[n/p^i]=v(n!)$. By Lemma~\ref{p:cutoff} at the larger order both realizations agree on this test. Its value on the first is $b_n$ and the estimate of Lemma~\ref{p:cutoff} on $J$ bounds that value by a constant times $p^{rl}\le n^r$. Take $J=\mathbf Z_p$ for ordinary necessity.
+\end{proof}
+
+A positive local order at a single prime suffices for equality even for a finite set of primes.
+
+{\samepage
+\begin{theorem}
+Let $H$ be an infinite compact real set with $a=d(H)$. Let $S$ be nonempty with $A_S=\prod_{p\in S}p^{1/(p-1)}<\infty$, and choose arbitrary integers $h_p\ge0$ for $p\in S$. For $a>A_S$, or for $a=A_S$ with $S$ infinite or at least one positive $h_p$, every integer $M>1/(2(a-1))$ occurs as the mass of a positive real measure of full support $H$ with integer moments and the following properties. At each $p\in S$ the least possible order on any compact set is exactly $h_p$ and is attained on $\mathbf Z_p$. Every compact set supporting a realization of finite order at such a prime contains $\mathbf Z_p$. Outside $S$ there is no compact finite-order realization. In particular the least possible transfinite diameter $a$ for the prescribed set of primes allowing \emph{some} finite order on $\mathbf Z_p$ is $A_S$ when the mass may vary.
+\end{theorem}
+\par}
+
+\begin{proof}
+For $n\ge1$ set
+$$k_p(n)=\max(0,v_p(n!)-h_p[\log_p n]), \qquad d_n=\prod_{p\in S}p^{k_p(n)}$$
+The product is finite at each $n$. If $a>A_S$ or some order is positive, then $\sum_n d_n/a^n<\infty$. For $a>A_S$ use $d_n\le A_S^n$. At equality with a positive order choose $l\in S$ with $h_l>0$. For large $n$,
+$$\frac{d_n}{A_S^n}\le l^{-[\log_l n]}l^{-s_l(n)/(l-1)}$$
+where $s_l(n)$ is the digit sum in base $l$, by Legendre's formula. The sum over $l^k\le n<l^{k+1}$ is at most $l^{-k}(\sum_{j=0}^{l-1}l^{-j/(l-1)})^{k+1}$, a summable geometric bound.
+
+If $S$ is infinite and every order is zero at equality, apply Theorem~\ref{p:construct} directly with $E_p=\mathbf Z_p$. In this case the delayed activation there replaces the estimate for $d_n$. Containment in every other compact supporting set follows as in Corollary~\ref{p:localfields}.
+
+In the other cases use the signed measure construction of Theorem~\ref{p:construct} with tail bounds $B_n=d_n$, replacing the local congruences by the single condition
+$$\Lambda((x)_n)=0\ (d_n),\qquad \Lambda(x^j)=m_j$$
+from a sufficiently large $n_0$ onwards. This is one residue class for $m_n$ because the falling factorial is monic. The tail bound is now $\sum_{n\ge n_0}d_n/a^n$, still arbitrarily small. For each $p\in S$, Lemma~\ref{p:mahlerorder} gives order at most $h_p$. At infinitely many reserved indices for this prime choose one of the $2$ adjacent endpoints so that the valuation of $\Lambda((x)_n)$ is exactly $k_p(n)$, possible since the choices differ by $d_n$. At all large such indices $|b_n|=p^{h_p[\log_p n]}$, excluding all smaller orders by the same lemma. Interleave the excluded-prime requirements as in Theorem~\ref{p:construct}.
+
+To enforce the support assertion, take any proper nonempty clopen ball $J\subset\mathbf Z_p$ and put $E=\mathbf Z_p-J$. Its energy is strictly greater than $1/(p-1)$ by uniqueness of the minimizing Haar probability on $\mathbf Z_p$. Choose by Lemma~\ref{p:orderpoly} a monic $P$ of degree $m$ with $\|P\|_E=p^{-w}$ and $w/m>1/(p-1)$. At infinitely many separate steps $n=lm+i$, $0\le i<m$, force $v_p(\Lambda(P^l x^i))\le k_p(n)$ by the same $2$ choices, since this polynomial is monic. If a realization of finite order on a compact set omitted any point of $\mathbf Z_p$, choose $J$ around that point disjoint from the set. By Lemma~\ref{p:cutoff} the functional on $\mathbf Z_p$ then vanishes on all polynomials cut down to $J$. Restricting to $E$ by extension by zero gives an order-$h_p$ bound there, since $J$ and $E$ have positive separation. But $\|P^lx^i\|_{E,h_p}\le p^{-(l-h_p)w}$ for $l\ge h_p$. Indeed, in each term of the divided-difference product rule at most $h_p$ copies of $P$ receive a positive order and all divided differences of integral polynomials are bounded by $1$ there. This contradicts $k_p(n)\le n/(p-1)$ for large reserved $n$. Countably many requirements again suffice. Finally Theorem~\ref{p:budget} with the real bound of Section 5 gives the matching lower bound.
+\end{proof}
+
+For some infinite sets even the undelayed construction works when all orders vanish. Take for $S$ the primes in positions $j^2$ in the increasing list of primes, $j\ge1$. The prime number theorem gives $(\log p_{j^2})/(p_{j^2}-1)\sim 1/j^2$, so $A_S$ is finite. The terms with $j>\sqrt n$ are absent from $d_n$ and their weights sum to at least $c/\sqrt n$ for large $n$ and some $c>0$. Hence $d_n/A_S^n\le\exp(-c\sqrt n)$. The proof applies with every $h_p=0$. For arbitrary infinite $S$ the delayed activation in Theorem~\ref{p:construct} removes the need for any rate of decay of the tail of the logarithmic product. For a finite nonempty set with all orders zero, Theorem~\ref{p:widom22} attains the endpoint with a choice of $H$ for every positive integer mass. The containment assertion follows from full local support just as in Corollary~\ref{p:localfields}. The general assertion with $H$ prescribed, including the case of the interval at a single prime, remains open.
+
+On an interval we can replace the sum of the normalized congruence steps by the sum of their squares. This gives smaller positive growth than a whole derivative at the first endpoint. We give the circle polynomial calculation, including the positivity argument, since the rounding is performed about a changing center.
+
+{\samepage
+\begin{theorem}[Square summable steps]\label{p:sq23}
+Let $I=[u-2a,u+2a]$, $a>1$, and let $M$ be a positive integer with $8M^2(a^2-1)>1$. This last inequality can be omitted if $u$ and $a^2$ are integers. Let $d_n$ be positive integers with
+$$\sum_{n\ge1}d_n^2 a^{-2n}<\infty$$
+For each $n$ prescribe a residue for $m_n$ modulo $d_n$, allowed to depend on $m_0,\ldots,m_{n-1}$. There is a positive real measure of mass $M$ with integer moments satisfying these prescriptions for all sufficiently large $n$. Its support is $I$ and its density relative to the arcsine probability and the reciprocal of that density belong to every finite $L^q$ for this probability.
+\end{theorem}
+\par}
+
+\begin{proof}
+Use the circle with uniform probability, $|z|=1$, and $x=u+a(z+z^{-1})$. We construct positive even densities $w_n$ on the circle, of integral one, and take the moments with weight $M w_n$. Start with $H_0=w_0=F_0=1$. Given the polynomial $F_{n-1}$ of degree at most $n-1$, with real coefficients, constant term one and no zeros on the closed unit disc, put
+$$B_n(z)=z^n F_{n-1}(1/z)/F_{n-1}(z),\qquad
+F_n=F_{n-1}(1-\gamma_n B_n),\qquad
+H_n=H_{n-1}(1-\gamma_n^2)$$
+where $-1<\gamma_n<1$ is real. The function $B_n$ vanishes at zero and has modulus one on the circle, hence is bounded by one in the disc. This proves the induction for $F_n$.
+
+This is the Szeg\H{o} recursion \cite{Simon}. In the usual notation for the monic orthogonal polynomials on the circle we have
+$$\Phi_n(z)=z^nF_n(1/z),\qquad F_n=\Phi_n^*,\qquad \gamma_n=-\Phi_n(0)=\alpha_{n-1}$$
+Thus $F_n$ is the reversed polynomial, $\gamma_n$ is the real Verblunsky coefficient and $H_n$ is the squared norm of $\Phi_n$. The change $x=u+2a\cos\theta$ is the rescaled Szeg\H{o} map. The Geronimus relations \cite{Geronimus,Simon} express the recurrence coefficients on the interval in terms of the circle parameters.
+
+We use the Bernstein-Szeg\H{o} densities $w_n=H_n/|F_n|^2$. The point for our construction is to compute the change of a single moment. On the circle we have
+$$w_n=w_{n-1}\left(1+2\,Re\,\sum_{j\ge1}\gamma_n^j B_n^j\right),\qquad
+w_{n-1}B_n^j=H_{n-1}z^n B_n^{j-1}/F_{n-1}^2$$
+The last expression has no Fourier modes below $n$, with coefficient at $n$ equal to $H_{n-1}$ for $j=1$ and zero otherwise. Thus all earlier moments stay fixed, including the mass, and the moment of degree $n$ changes by $2Ma^nH_{n-1}\gamma_n$.
+
+Before a large index $N$ round this moment to a nearest integer. If $u,a^2$ are integral we can take $\gamma_n=0$ here by the constant term formula. From $N$ on, round to the $2$ consecutive permitted integers bracketing the old moment, using probabilities making the conditional mean change zero. Allow zero change when already permitted. Write $L_n=1/2$ before $N$ and $L_n=d_n$ from $N$ on, replacing $1/2$ by zero in the integral case. Choose $N$ so that
+$$\sum_{n\ge1} 2\delta_n^2<1,\qquad \delta_n=L_n/(2Ma^n)$$
+This is possible by hypothesis. At each step $|H_{n-1}\gamma_n|\le\delta_n$, and $H_n^2\ge H_{n-1}^2-2\delta_n^2$. By induction $H_{n-1}^2>2\delta_n^2$, so each choice is legal, and the $H_n$ have a common positive lower bound $c$. In particular $|\gamma_n|<1/\sqrt2$ and $|\gamma_n|\le\delta_n/c$.
+
+For each real $t$ the multiplier $(1-\gamma^2)^t/|1-\gamma B|^{2t}$ is $1+2t\gamma\,Re\, B+O_t(\gamma^2)$ uniformly for $|B|=1$ and $|\gamma|\le1/\sqrt2$. Conditional expectation at each fixed $z$ kills the linear term from $N$ onwards. Multiplying the bounds $1+C_t\delta_n^2/c^2$ and absorbing the finitely many initial steps gives
+$$\sup_nE\int(w_n^q+w_n^{-q})\le K_q<\infty\qquad(q=1,2,\ldots)$$
+with circle integrals. Apply Fatou's lemma to the sum of these integrals with weights $2^{-q}/K_q$. There is one path and a subsequence along which each integral is bounded by a constant depending on $q$. Extract a further subsequence converging weakly in $L^2$ to $w$. The bounds pass to $w$ by convexity and weak lower semicontinuity, taking $x^q+x^{-q}$ to be infinite for $x\le0$. Indeed the integral is convex and norm lower semicontinuous by almost everywhere subsequence convergence and Fatou's lemma. Thus $w$ is positive almost everywhere and even. Each moment is eventually fixed and passes to the limit. Pushing forward $M w$ under the circle map gives the assertion, since evenness makes the density constant on the $2$ preimages of each interior point.
+\end{proof}
+
+{\samepage
+\begin{corollary}\label{p:frac23}
+Let $S$ be finite and nonempty, $a=A_S$, with $I,M$ as in Theorem~\ref{p:sq23}. For each $p\in S$ let $e_p(n)\ge0$ be integers of size $O(\log(n+1))$. Suppose
+$$\sum_{n\ge1}\prod_{p\in S}p^{-2s_p(n)/(p-1)-2e_p(n)}<\infty$$
+Then the measure of that theorem can be chosen with
+$$\left|\Lambda\left(\binom{x}{n}\right)\right|_p=p^{e_p(n)}\qquad(p\in S)$$
+for every sufficiently large $n$. At each such prime it has a realization of finite order on $\mathbf Z_p$ and any compact supporting set for a realization of finite order contains $\mathbf Z_p$. No other prime allows a realization of finite order on a compact set.
+\end{corollary}
+\par}
+
+\begin{proof}
+For large $n$ set $k_p(n)=v_p(n!)-e_p(n)\ge0$ and prescribe $\Lambda((x)_n)=p^{k_p(n)}$ modulo $p^{k_p(n)+1}$ at each prime. By monicity and the Chinese remainder theorem this prescribes one residue modulo $d_n=\prod_{p\in S}p^{k_p(n)+1}$. Legendre's formula gives the required summability. Apply Theorem~\ref{p:sq23} and Lemma~\ref{p:mahlerorder}. The capacity bound of Theorem~\ref{p:budget} is saturated, excluding other primes. If another compact support omitted a point of $\mathbf Z_p$, restriction off a clopen ball about that point by Lemma~\ref{p:cutoff} as above would give a support of strictly greater local energy, again impossible.
+\end{proof}
+
+In particular for $S=\{2\}$ on exactly $[-4,4]$ with mass one we may take
+$$e_2(n)=\left[\sigma\log_2 n+\lambda\log_2\log_2(n+2)\right],\qquad
+\sigma=\tfrac12\log_2(5/4),\qquad \lambda>1/2$$
+Indeed $\sum_{2^j\le n<2^{j+1}}4^{-s_2(n)}=(5/4)^j/4$, so the resulting series is comparable to $\sum_{j\ge1}j^{-2\lambda}$. The same argument works with the iterated logarithm term omitted and any larger exponent than $\sigma$. One can keep any prescribed finite number of initial arcsine moments by taking $N$ large. The displayed growth is unbounded and gives least integer order one. The threshold belongs to the square summability argument and is not a necessary condition for existence.
+
+Even this growth need only occur exceptionally. Write $l_n=\log_2 n$ and $r_n=\lambda\log_2\log_2(n+2)$. Take
+$$e(n)=\min\left([\sigma l_n+r_n],\max(0,\lceil l_n/2-s_2(n)+r_n\rceil)\right)$$
+The summands for this choice are bounded by those for the previous choice plus $n^{-1}(\log_2(n+2))^{-2\lambda}$. Thus the conclusion holds, with Mahler norm one on a set of natural density $1/2$. Indeed the threshold for digit sum is $l_n/2+O(\log(l_n+2))$. On $1\le n\le X$ put $m=[\log_2 X]$ and use complete consecutive blocks of length $2^{m-[m^{1/3}]}$ starting at multiples of this length, discarding the incomplete block and $n<2^{m-[m^{1/3}]}$. The discarded proportion tends to zero. The high digits shift the threshold by $O(m^{1/3})$, and the remaining digits have binomial sum with maximal atom $O(m^{-1/2})$ by Stirling's formula. Symmetry gives the density. Moreover for every $\varepsilon>0$ the norm is at most $n^\varepsilon$ outside $O_\varepsilon(X^{1-c})$ indices up to $X$ for some $c=c(\varepsilon)>0$. Indeed on each dyadic block of exponent $j$ a failure requires digit sum below $(1/2-\varepsilon/2)j$ for large $j$, and the binomial lower tail is exponentially small by summing $t^{s_2(n)}$ for fixed $t<1$ sufficiently close to one.
+
+How far is the arcsine probability itself from the desired bound? For a compactly supported real probability $\mu$ with integer moments $m_j$, write
+$$\mathcal L_\mu(s)=\int e^{sx}\,d\mu(x)=\sum_{j\ge0}m_j\frac{s^j}{j!},\qquad b_n=\int\binom{x}{n}\,d\mu(x)$$
+Since $(1+T)^x=\exp(x\log(1+T))$, coefficient comparison gives
+$$A(T)=\sum_{n\ge0}b_nT^n=\mathcal L_\mu(\log(1+T))$$
+as an identity of formal series over $\mathbb Q$. In particular no analytic continuation between the real and local fields is involved.
+
+For an integer $r\ge0$, the moments have a realization on $\mathbf Z_2$ of norm at most $2^r$ precisely when
+$$\mathcal L_\mu(s)=A(e^s-1),\qquad 2^r A(T)\in\mathbf Z_2[[T]]$$
+Indeed the formal substitutions are inverse, and the Newton expansion in the proof of Lemma~\ref{p:mahlerorder} gives the norm $\sup_n|b_n|_2$. In this case $A$ is the Amice transform of the local measure. The question on $[-4,4]$ asks for one such $\mu$ of full support on this interval and one fixed $r$. The case $r=0$ asks for norm one.
+
+Consider the arcsine probability $\eta$, the law of $4\cos\theta$ for uniform $\theta$ on the circle, and the semicircle probability $\nu$ of radius $4$, the law of twice the main character of $O_N^+$ for $N\ge2$ \cite{banica,bsp}. Their even moments are $4^j\binom{2j}{j}$ and $4^j C_j$ respectively, with $C_j=\binom{2j}{j}/(j+1)$. Their odd moments vanish. Thus
+$$\mathcal L_\eta(s)=\sum_{j\ge0}\frac{4^js^{2j}}{(j!)^2}=I_0(4s),\qquad \mathcal L_\nu(s)=\sum_{j\ge0}\frac{4^js^{2j}}{(j!)^2(j+1)}$$
+where $I_0$ is the modified Bessel function of order zero. The bound $|b_n|_2\le1$ first fails at $n=8$ for $\eta$ and at $n=4$ for $\nu$. Indeed, substituting $s=\log(1+T)$ gives
+$$A_\eta(T)=1+4T^2-4T^3+\frac{23}3 T^4-\frac{34}3 T^5+\frac{727}{45} T^6-\frac{332}{15} T^7+\frac{6169}{210} T^8+\ldots$$
+whereas $A_\nu(T)=1+2T^2-2T^3+(19/6)T^4+\ldots$. How fast can these denominators grow at $2$?
+
+{\samepage
+\begin{theorem}\label{p:dyadic}
+Let $\eta,\nu$ be the arcsine and semicircle laws on $[-4,4]$, respectively. For either law $\mu$ put $b_n(\mu)=\int\binom{x}{n}\,d\mu(x)$. We have
+$$v_2(b_{2^k}(\mu))=3-2^{k-1}$$
+for $k\ge3$ in the arcsine case and $k\ge6$ in the semicircle case. For every $k\ge3$ we have
+$$\min_{2^k\le n<2^{k+1}}v_2(b_n(\mu))=
+\begin{cases}
+k+2-2^k&\text{for }\mu=\eta\\
+k+1-2^k&\text{for }\mu=\nu
+\end{cases}$$
+In both cases the minimum occurs exactly at $2^{k+1}-4$ and $2^{k+1}-2$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Write $s(m)=s_2(m)$ for the binary digit sum. In the coefficient of $T^n$, $n>0$, group the terms of $(\log(1+T))^{2j}$ by the multiplicities $r_i$ of the degrees $i\ge1$. Thus
+$$\sum_i r_i=2j,\qquad \sum_i ir_i=n$$
+For the arcsine law the contribution of this choice is
+$$U=(-1)^n\frac{4^j}{(j!)^2}\frac{(2j)!}{\prod_i r_i!}\prod_i i^{-r_i}$$
+For the semicircle law it is $U/(j+1)$. Add $n/2$ to the valuation of the contribution in either case and call the result $V$. By Legendre's formula we have
+$$V=c(j)+\sum_i s(r_i)+D,\qquad D=\sum_i r_i\left(\frac i2-v_2(i)\right)$$
+where $c(j)=s(j)$ for $\eta$ and $c(j)=s(j+1)-1$ for $\nu$, since $v_2(j+1)=1+s(j)-s(j+1)$.
+
+We first locate the minima. The estimate $s(u)\le(u+1)/2$ for $u\ge0$ follows by removing the last bit, with equality only at $1,3$. Writing $i=2^a u$ with $u$ odd gives
+$$\frac i2-v_2(i)\ge\frac{u-1}2\ge s(i)-1$$
+since $(2^a-1)u+1\ge2a$. Equality throughout occurs only at $i=2,4$. Using $r_i\ge s(r_i)$ and the digit sum inequalities for products and sums we obtain
+$$V\ge c(j)+\sum_i s(r_i)s(i)\ge c(j)+s(n)$$
+Equality requires $r_i=0$ for $i\ne2,4$.
+
+Put $N=2^{k+1}$ and $d=N-n$ for $N/2\le n<N$. By complementation, $s(n)=k+1-s(d-1)$. Hence
+$$V-\frac n2\ge c(j)+k+1-2^k+\frac d2-s(d-1)$$
+The difference $d/2-s(d-1)$ is positive except at $d=2,4$, where it vanishes. The least possible $c(j)$ is $1$ for $\eta$ and $0$ for $\nu$. With only degrees $2,4$ we have $n/8\le j\le n/4$. For each $d=2,4$ this interval contains only one $j$ with $s(j)=1$ and only one with $s(j+1)=1$. Solving for $r_2,r_4$ gives
+$$\begin{array}{|c|c|c|c|}\hline
+\mu&j&r_2&r_4\\ \hline
+\eta&N/8&d/2&N/4-d/2\\
+\nu&N/4-1&N/2-4+d/2&2-d/2\\ \hline
+\end{array}$$
+In each row $2r_2+4r_4=n$ without a binary carry. Thus $s(r_2)+s(r_4)=s(n)$ and the unique term of least valuation gives the stated minimum.
+
+Now take $n=2^k$ and start with $\eta$. Since $\sum_i s(r_i)\ge s(2j)=s(j)$, a term with $V\le3$ requires $j$ to be a power of $2$. If only one degree $i$ occurs, its multiplicity is $2j$ and $i$ is a power of $2$. The condition $D\le1$ leaves $i=2,4$, since $i=1$ gives $D=n/2$ and $i\ge8$ gives $D\ge2$. If several degrees occur we need $D=0$, so both $2,4$ occur and $4j<n<8j$, impossible for powers of $2$.
+
+The $2$ remaining terms have $j=n/4,n/8$ and $V=2$. Each is a rational square, since the multinomial coefficient is one and the exponent $2j$ is even. After multiplication by $2^{n/2-2}$ each is therefore an odd square in $\mathbf Z_2$, equal to $1$ modulo $4$. All other terms are zero modulo $4$ after this scaling. Their sum with the $2$ odd squares has valuation exactly one, as required.
+
+For $\nu$ and $k\ge6$ the even $j$ give the same calculation, since both leading values of $j$ are divisible by $4$. For $j=1,3$ the bound $v_2(i)\le1+i/4$ gives $D\ge n/4-2j>3$. For odd $j\ge5$ we have
+$$c(j)+\sum_i s(r_i)\ge s(j+1)-1+s(j)\ge3$$
+Indeed if $j+1$ is a power of $2$ then $s(j)\ge3$, and otherwise both digit sums are at least $2$. Thus $V\le3$ would force $D=0$. In that case put $h=j-2^{k-3}$. We have
+$$r_2=4h,\qquad r_4=2(2^{k-3}-h),\qquad 0<h<2^{k-3}$$
+Since $h$ is odd, $s(h)=1+s(h-1)$ and complementation gives $s(r_2)+s(r_4)=k-2\ge4$. This excludes every odd $j$ and proves the formula.
+\end{proof}
+
+For both laws the series $A(T)$ has $2$-adic radius $2^{-1/2}$. Indeed the bound $V\ge s(n)$ and the values at powers of $2$ give $\liminf_n v_2(b_n)/n=-1/2$. By Lemma~\ref{p:mahlerorder} neither law has even a finite-order realization on $\mathbf Z_2$. The program \texttt{dyadic.py} checks the formulas from the ordinary moments through degree $2048$.
+
+\section{Mahler bounds at density one}
+
+Can a small continuous change of the arcsine density give $|b_n|_2\le1$ at the powers of $2$ and the nearby indices of Theorem~\ref{p:dyadic}? We can impose this bound on much larger sets.
+
+{\samepage
+\begin{proposition}[Boundedness on shifted rays]\label{p:bits23}
+Fix $\lambda>1$. There is a probability measure with integer moments on exactly $[-4,4]$, with continuous density arbitrarily close to one uniformly relative to the arcsine probability, satisfying for all sufficiently large $n$
+$$\left|\Lambda\left(\binom{x}{n}\right)\right|_2\le 2^{e(n)}$$
+with $e(n)$ from Section 8. Put $\gamma=\log_2(5/4)$. For this same measure the right hand side can be replaced by one at every index
+$$n=q2^m+b,\qquad 1\le q\le 2^{\tau m},\qquad -2^{\beta m}\le b\le\alpha m$$
+with $q$ odd, for all sufficiently large $m$ depending on the positive constants $\alpha,\beta,\tau$, provided
+$$2\alpha+\gamma\tau<2,\qquad \beta\log_2 5+\gamma\tau<2$$
+In particular each fixed odd $q$ allows every $\alpha<1$ and $\beta<2/\log_2 5$ in these windows. The thresholds are not uniform over the parameters.
+\end{proposition}
+\par}
+
+\begin{proof}
+Put $x=4\cos\theta$, $P_i(x)=2^{i+1}T_i(x/4)$ for $i\ge1$, and prescribe
+$$R_i=2^{-i}\Lambda(P_i),\qquad \Lambda(1)=1$$
+If $\sum R_i\cos(i\theta)$ converges uniformly with norm less than one, adding one gives the required density by orthogonality. We can also take the sum in consecutive finite groups. For an arbitrarily long starting segment take $R_i=0$, giving integer arcsine moments. At later ordinary indices impose $\Lambda((x)_i)=0$ modulo $2^{v_2(i!)-e(i)}$ by choosing the integer moment $m_i$. Bracket zero by the $2$ adjacent values for $R_i$ and choose randomly with conditional mean zero. Thus $|R_i|\le 2^{-s_2(i)-e(i)}$.
+
+For each $N=q2^m$ with $q$ positive odd and $m$ sufficiently large put
+$$J=2m-\gamma\log_2 q-(2\lambda+6)\log_2(m+1)$$
+Keep the centers with $J\ge2$ and put
+$$D=[J/2],\qquad A=[2^{J/\log_2 5}],\qquad L=\lceil 3\log_2 N\rceil+2D$$
+At every index in $[N-A,N+D-1]$ or in $[N-L,N+D-1]$ impose the falling factorial congruence with $e=0$. This covers all the asserted windows. The control blocks $[N-L,N+D-1]$ are disjoint at large $m$. Indeed distinct centers have distance at least $2^{\min(m,m')}$, whereas an overlap would force comparable centers with $\min(m,m')\ge(\log_2 N-O(1))/(1+2/\gamma)$ and $L=O(m)$. Overlap of the other intervals imposes the same congruence, and outside the control blocks we use the preceding random rounding with the assigned exponent.
+
+Write $s(i)=s_2(i)$ and let $A_k$ be the functional $\Delta^k|_0$ divided by the odd part of $k!$. Thus $A_k(x^i)=2^{v_2(k!)}S(i,k)$ for the Stirling numbers of the second kind, and $A_k((x)_i)=2^{v_2(k!)}{\bf1}_{i=k}$. Define the $D$ targets
+$$Y_t=2^{s(N)+s(t)-N}\Lambda(x^tP_N),\qquad 0\le t<D$$
+For $1-D\le j\le L$ let $V_j$ be the change vector of $Y$ from adding $A_{N-j}$. We claim that $2^j V_j$ is integral with entries congruent modulo $2$ to $\binom{j+2t}{t}$ when $t+j\ge0$, and zero otherwise.
+
+Indeed put $k=N-j$ and $i=N+t$. If $t+j<0$ the entry vanishes by degree. Otherwise expand $k!S(i,k)$ by positive ordered compositions of $i$ into $k$ parts. Each multinomial has valuation at least $k-s(i)$, with equality precisely for powers of $2$ as parts. The parity of their number is the coefficient of $z^i$ in $U^k$ over $\mathbb F_2$, where $U=z+z^2+z^4+\ldots=z+U^2$. Lift this equation to integer series and use Lagrange inversion for $U=z/(1-U)$. With $h=i-k$, the coefficient is, with $\binom a{-1}=0$,
+$$\frac{k}{i}\binom{i+h-1}{h}=\binom{i+h-1}{h}-\binom{i+h-1}{h-1}$$
+Its parity is that of $\binom{i+h}{h}=\binom{N+j+2t}{j+t}$, hence of $\binom{j+2t}{t}$ since $j+2t<2^m$. This proves the claim for the contribution of $x^i$, namely $2^{s(i)-s(k)} S(i,k)$. The coefficient of $x^{N-2b}$ in $P_N$ is $(-4)^b(N/b)\binom{N-b-1}{b-1}$ for $b>0$, by the Chebyshev recurrence. Its valuation is at least $m+2b-v_2(b)$, while $s(k)-s(i)\le m-1$, since $s(N-j)=s(q)-1+m-s(j-1)$ when $j>0$, and $s(N-j)=s(q)+s(-j)$ otherwise. Hence the lower terms do not affect the parity.
+
+We now show that the scaled columns $2^l V_l$ for $j-D<l\le j$ form a matrix of odd determinant for every $0\le j\le L$, even when the columns straddle zero. To see this represent the entries as coefficients through degree $D-1$ over $\mathbb F_2$. Let $w=z/(1-w)$ with $w(0)=0$. A positive column $l$ is $(1-w)^{-l}$, since Lagrange inversion over the integers gives
+$$[z^t](1-w)^{-l}=\binom{l+2t}{t}-2\binom{l+2t-1}{t-1}$$
+The zero column is one, and the column $-l$ for $l>0$ is $z^l(1-w)^{-l}=w^l$ by the parity formula. Substitute $z=w(1-w)$, a unit triangular change. If all columns are positive, multiply by a common power of $1-w$ to obtain the powers with exponents $0,\ldots,D-1$ in reverse order. Otherwise the columns are
+$$1,w,\ldots,w^{D-j-1},\qquad (1-w)^{-1},\ldots,(1-w)^{-j}$$
+After multiplying by $(1-w)^j$, the last $j$ columns span the polynomials of degree below $j$ and the first $D-j$ have successive degrees $j$ through $D-1$. This proves invertibility.
+
+Take any integer extension through the control block satisfying the congruences, possible by monicity. We may add integer multiples of the $A_k$ in the block. Write $G_j=\sum_{l=1-D}^j\mathbb Z V_l$ for $0\le j\le L$. We have
+$$2^{-j+D-1}\mathbb Z^D\subset G_j\subset 2^{-j}\mathbb Z^D$$
+Indeed the scaled nonpositive columns form a triangular integer matrix with diagonal one after ordering by increasing $-l$. Thus $G_0$ contains $2^{D-1}\mathbb Z^D$. By the odd determinant just proved and the adjugate formula, $G_j$ contains an odd multiple of the asserted grid. In units of $2^{-j+D-1}\mathbb Z^D$ the multiple supplied by $G_0$ is $2^j$. The other multiplier is odd, so B\'ezout's identity gives the whole grid.
+
+Fix a target in the resulting translate of $G_L$ with each coordinate bounded by $2^{-L+D}$. At $k=N-j$ for $j=L,\ldots,1$ the remaining change determines the multiplier of $A_k$ modulo the order of $V_j$ in $G_j/G_{j-1}$. This order is at most $2^D$ since $2^D V_j\in 2^{-j+D}\mathbb Z^D\subset G_{j-1}$. Within this residue class bracket zero for $R_k$ and choose with conditional mean zero. Thus
+$$|R_k|\le 2^{D-s(k)}$$
+Earlier coordinates stay fixed and the target remains attainable. Finally use $G_0$ to attain it exactly. Define a linear functional on polynomials of degree below $D$ by
+$$H(X^t)=2^{-s(N)-s(t)-t}Y_t=\sum_{b=0}^t\binom{t}{b} R_{N+t-2b}$$
+where the last equality follows by expanding $(z+z^{-1})^t$. Applying $H$ to $2T_t(X/2)$ gives $R_{N+t}+R_{N-t}$ for $1\le t<D$. These polynomials have coefficient sum in absolute value at most $2^{t+1}$ by their recurrence. Consequently $R_N=O(N^{-3})$ and
+$$R_{N+t}=-R_{N-t}+O(N^{-3})\qquad(1\le t<D)$$
+The errors have arbitrarily small total sum after a sufficiently late start.
+
+Pair the frequencies $N-t,N+t$, keeping the summable errors separate. The random part of the pair is
+$$R_{N-t}\big(\cos((N-t)\theta)-\cos((N+t)\theta)\big)$$
+with the coefficient chosen at the earlier index. Each remaining term is a conditionally centered $R_i$ times a fixed trigonometric polynomial of degree at most $2i$ with sum of absolute coefficients at most $2$. Let $C_i$ be the deterministic bound on $|R_i|$ multiplied by that coefficient sum. Since $s(N-j)=s(q)-1+m-s(j-1)$ for $1\le j<2^m$, and $\sum_{0\le h<2^a}4^{s(h)}=5^a$, the contribution to $\sum C_i^2$ from both intervals at one center is at most
+$$O\left(4^{-s(q)-m}\left(4^D L^{\log_2 5}+A^{\log_2 5}\right)\right)=O\left(4^{-s(q)}q^{-\gamma}(m+1)^{-2\lambda-3}\right)$$
+Here we count each index of a control block only at its own center. The other exceptional indices may be counted more than once. The sum of $4^{-s(q)}q^{-\gamma}$ over $q\le 2^{2m/\gamma}$ is $O(m+1)$ by dyadic summation. Thus these contributions at fixed $m$ are $O((m+1)^{-2\lambda-2})$. All their indices have logarithms comparable to $m$, since $A=o(2^m)$. At ordinary indices the sum of squared bounds on $[2^l,2^{l+1})$ is $O(l^{-2\lambda})$ by the preceding calculation.
+
+Group these terms over $2^{2^h}\le i<2^{2^{h+1}}=B$. The sum $V$ of their squared bounds is $O(2^{h(1-2\lambda)})$. At a fixed angle the probability of absolute sum exceeding $t$ is at most $2\exp(-t^2/(2V))$ for $V>0$. Indeed conditional convexity bounds the exponential moment of each increment at $s$ by $\cosh(sC_i)\le\exp(s^2 C_i^2/2)$, and one iterates and optimizes. Use a uniform mesh of $B^4$ angles and take $t=4\sqrt{V\log B}$. The union bound gives failure probability at most $2B^{-4}$. The derivative has norm $O(B^2)$ by the triangle inequality since $C_i\le1$ eventually, so the uniform bound is $O(2^{h(1-\lambda)}+B^{-2})$. These bounds are summable, and the failure probabilities have sum less than one after a sufficiently late start. Beginning at a block boundary beyond an arbitrarily large index, with zero coefficients before it, gives a path with arbitrarily small uniform norm of the grouped sum. Uniform convergence preserves the prescribed Fourier coefficients, each involving only finitely many groups. This proves the assertion.
+\end{proof}
+
+The program \texttt{finite.py} checks the positive columns by differences. The program \texttt{lattice24.py} checks both signs of the column index, consecutive blocks straddling zero and the Chebyshev inversion in this proof.
+
+The bounds on the shifted rays can be combined with a density one set of bounded coefficients. The argument uses the sizes of the coefficients in a dual lattice, in place of an estimate by its determinant alone.
+
+{\samepage
+\begin{theorem}[Boundedness at density one]\label{p:density24}
+Let $w(k)$ be any nondecreasing function tending to infinity with $w(k)\le\log k$ eventually. In Proposition~\ref{p:bits23} we may in addition require
+$$\#\left\{1\le n\le X:\left|\Lambda\left(\binom{x}{n}\right)\right|_2>1\right\}
+=O\left(X w([\log_2 X])\sqrt{\frac{\log\log X}{\log X}}\right)$$
+if on the right of the general bound there we allow $2^{\max(e(n),o(\log n))}$ in place of $2^{e(n)}$. More precisely the extra exponent on $2^k\le n<2^{k+1}$ can be taken to be $[k/\sqrt{w(k)}]$ for large $k$. Thus the general bound $O(n^\sigma(\log n)^\lambda)$ and the bound $n^\varepsilon$ outside a set of size $O_\varepsilon(X^{1-c(\varepsilon)})$ still hold, with $c(\varepsilon)>0$. For each fixed $w$ one measure satisfies all these estimates. The exponent allowed at the first index of a block can still tend to infinity.
+\end{theorem}
+\par}
+
+\begin{proof}
+In dimension $d\ge2$, if every nonzero vector in the dual of a lattice has maximum norm at least $8d/\rho$, then every translate of the lattice meets the cube $[-\rho,\rho]^d$. Indeed periodize the product density obtained in each coordinate by adding $2d$ independent uniform variables on $[-\rho/(2d),\rho/(2d)]$. Relative to its constant term the Fourier coefficient at a nonzero dual vector $\xi$ is bounded by
+$$\left(\frac{d}{\rho\|\xi\|_\infty}\right)^{2d}$$
+by the elementary sine integral. With $B=8d/\rho$ there are at most $(2j+3)^d$ dual vectors of norm in $[jB,(j+1)B)$, by packing cubes of side $B$. The sum of the relative bounds is at most $(5/64)^d\sum_{j\ge1}j^{-d}<1$. Hence the continuous periodization is strictly positive, by its absolutely convergent Fourier series. Applying the covering fact at the $2^d$ vertices with coordinates $\pm2\rho$ gives, in any fixed translate, points of norm at most $3\rho$ whose convex hull contains zero. Indeed every nonzero linear functional takes both signs on these points. We can therefore sample a point with mean zero.
+
+In a dyadic shell $2^k\le n<2^{k+1}$ put
+$$d=\left[\frac{\sqrt{k/\log k}}{w(k)}\right],\qquad
+g=\lceil 3\sqrt{k\log k}\rceil,\qquad
+E=\left[\frac{k}{\sqrt{w(k)}}\right],\qquad \rho=2^{-g}$$
+As $k$ tends to infinity these parameters satisfy
+$$d\log d=O(g),\qquad \frac{E}{dg}\sim\frac{\sqrt{w(k)}}{3}\longrightarrow\infty,\qquad E=o(k)$$
+by our assumptions on $w$. Take $k$ large and partition the shell into consecutive blocks of $d$ indices, leaving fewer than $d$ at the end. For a block starting at $n$ write $v_i=v_2(i!)$ and use the coordinates
+$$y_t=2^{s(n+t)} R_{n+t}=2^{-v_{n+t}}\Lambda(P_{n+t}),\qquad 0\le t<d$$
+where $s$ denotes binary digit sum. Require the bounded congruences throughout this block except at its first index where we allow $|\Lambda(\binom{x}{n})|_2\le 2^E$. Given any preceding integer moments the allowed vectors are exactly a translate of the lattice
+$$C\,diag(2^{-E},1,\ldots,1)\mathbb Z^d,\qquad
+C_{tj}=2^{v_{n+j}-v_{n+t}}[(x)_{n+j}]P_{n+t}(x)$$
+where brackets extract the coefficient in the falling factorial basis. Indeed we prescribe the integer values on successive monic falling factorials independently, with $v_n-E\ge0$ at the first index. The matrix is unit lower triangular.
+
+We show that only a small number of blocks fail the covering hypothesis. Discard first the blocks with $v_{n+d-1}-v_n>g$. The number of such starting points is $O(2^k d\,2^{d-g})$, since an interval of $d$ consecutive integers with no multiple of $2^{g-d}$ contributes at most $d+g-d$ factors of $2$ by counting multiples at each level. For any other block the entries of $C^{-1}$ have denominators dividing $2^g$, by the same diagonal conjugation of an integral unit lower triangular matrix. If the covering hypothesis fails, there is a nonzero dual vector $u$ with $\|u\|_\infty<8d2^g$. We have $2^g u\in\mathbb Z^d$ and $(C^T u)_0\in 2^E\mathbb Z$. Consequently
+$$\sum_{t=0}^{d-1}a_t F_t(n)=0\ (2^E),\qquad
+a_t=2^{2g+v_n-v_{n+t}}u_t,\qquad F_t(n)=[(x)_n]P_{n+t}(x)$$
+with integers $a_t$ of absolute value at most $8d2^{3g}$, not all zero.
+
+Here $F_t$ is a rational polynomial in $n$ of degree $2t$ with leading coefficient $1/(2^t t!)$. Indeed $S(n+t,n)$ counts partitions of $n+t$ objects into $n$ blocks. Sorting by the number $b$ of objects in nonsingleton blocks expresses it as a sum of multiples of $\binom{n+t}{b}$ with $b\le2t$. The top term uses only pairs. A lower power $x^{n+t-2j}$ in $P_{n+t}$ has coefficient a polynomial in $n$ of degree $j$ by the formula in Proposition~\ref{p:bits23}, and contributes degree at most $2t-3j$. All these polynomials $F_t$ have common denominator dividing $((2d)!)^2$, and after this multiplication the sums of absolute coefficients are at most $2^{O(d\log d)}$. Indeed the partition counts are at most $(2d)^{2d}$ and each binomial numerator is a product of at most $2d$ linear factors with shifts of size $O(d)$.
+
+Clearing the common denominator gives a nonzero integer polynomial $F$ of degree less than $2d$ with coefficient sum in absolute value at most $2^{O(g)}$, since $d\log d=O(g)$. The polynomial can depend on $n$. Its content has valuation $O(g)$. If $2^E\mid F(n)$, some primitive irreducible integer factor $Q$ of degree $l\ge1$ satisfies
+$$v_2(Q(n))\ge l E/(4d)$$
+by summing over the factors with multiplicity, since $g=o(E)$. Every such $Q$ has coefficient sum in absolute value at most $2^{O(g)}$. Indeed for $F=a\prod(X-z_i)$ the product $|a|\prod\max(1,|z_i|)$ is bounded by that coefficient sum of $F$ by averaging $\log|F|$ on the unit circle. For a linear factor the average follows by the logarithm series and a limit from circles avoiding the roots. The product is multiplicative and at least one on nonzero integer polynomials, and expanding $Q$ costs at most a further factor $2^l$.
+
+There are at most $2^{O(lg)}$ possible $Q$ of degree $l$. The nonzero resultant of $Q$ and $Q'$ has valuation at most $H=O(lg)$ by expanding the Sylvester determinant. The adjugate gives an integral polynomial combination of $Q,Q'$ equal to that resultant. Thus at a solution $v_2(Q'(n))\le H$, since $E/d$ grows faster than $g$. For $2$ distinct solutions congruent modulo $2^{H+1}$, Taylor expansion gives
+$$v_2(Q(n')-Q(n))=v_2(n'-n)+v_2(Q'(n))$$
+taking an integer bound $H$. Each such residue class therefore contains solutions in at most one class modulo $2^{\lceil lE/(4d)\rceil-H}$. This exponent is below $k$ since $l<2d$ and $E=o(k)$. Counting the $2^{H+1}$ initial classes and all the possible factors of degree $l$ costs a fraction at most
+$$2^{-lE/(4d)+O(lg)}$$
+of the shell. Since $E/(dg)\to\infty$, summing over the degrees shows that at most $O(2^k 2^{-E/(8d)})$ starting points in the shell fail for this reason. The gain comes from using the irreducible factor before counting the congruence solutions.
+
+Discard also blocks containing an index $i$ with $s(i)<k/2-g/2$. There are $O(2^k k^{-4})$ such indices by the binomial bound $\exp(-g^2/(2k))$ on the lower $k$ bits, obtained from $\cosh u\le\exp(u^2/2)$. Even after multiplying by $d$ to count whole blocks, this costs $o(2^k/d)$ indices. Finally omit from this procedure any block meeting either kind of exceptional interval of Proposition~\ref{p:bits23}. This last omission costs exponentially small relative size even after enlarging these intervals by $d$ on each side. Indeed at level $m$ their centers are spaced by at least $2^m$, their lengths are $O(2^{2m/\log_2 5})$ and $m$ is comparable to $k$. On all discarded or leftover indices keep exactly the previous construction, with its control blocks intact.
+
+On each remaining block use the centered sampling in the covering fact conditionally on the preceding choices. Then $|R_i|\le 3\cdot2^{-k/2-g/2}$ throughout the block. Treat the entire block of cosine terms as one centered increment. The sum of squared uniform bounds over these increments in the shell is $O(d\,2^{-g})$, summable with ample room for the same mesh argument as in Proposition~\ref{p:bits23}. The derivative of each increment is bounded by $2^{k+1}$ times the sum of its coefficient bounds, which suffices for that mesh argument. Thus we obtain the required continuous density, preserving all the special congruences. At most $O(2^k/d)$ indices of the shell can fail the bound one, counting every discarded index and the first index of every remaining block. For the sum up to $X$, the shells below $\sqrt X$ are negligible, and on the others we use monotonicity of $w$ and comparability of $k$ with $\log X$. This proves the assertion.
+\end{proof}
+
+\section{Finite paths and uniform bounds}
+
+By Verblunsky's theorem \cite{Simon}, the sequences of real parameters $|\gamma_n|<1$ correspond exactly to even circle probabilities of infinite support. In the Schur algorithm these parameters can be chosen successively. Our moment congruences restrict each choice to a finite set. Arbitrary residue prescriptions give a converse to Theorem~\ref{p:sq23}, while the particular Mahler congruences give a tree.
+
+{\samepage
+\begin{proposition}[Sharpness and the exact interval test]\label{p:sharp23}
+For $I,M$ as in Theorem~\ref{p:sq23}, square summability is necessary for its conclusion with all adaptive residue prescriptions, even if we ask only for infinite support in $I$.\par\nobreak
+For $I=[-4,4]$ and $M=1$ fix an integer $r\ge0$. Set $P_0=1$, $P_i(4\cos\theta)=2^{i+1}\cos(i\theta)$ for $i>0$. Form a tree of integer lists $B_0=1,B_1,\ldots,B_k$, with $L(P_i)=B_i$, satisfying
+$$L((x)_i)=0\ (2^{\max(0,v_2(i!)-r)}),\qquad
+(c_{|i-j|})_{0\le i,j\le k}>0,\qquad c_0=1,\quad c_i=2^{-i-1}B_i\quad(i>0)$$
+where the matrix inequality is strict positive definiteness. There exists a probability of integer moments on exactly $I$ with local norm at most $2^r$ on $\mathbf Z_2$ if and only if this tree has a vertex at every depth. At each depth the test is finite. For $r=0$ the tree has a vertex at depth $2047$.
+\end{proposition}
+\par}
+
+\begin{proof}
+Lift a measure on the interval to an even probability on the circle by dividing by $M$ and splitting equally between the $2$ preimages. Infinite support makes every finite Toeplitz matrix strictly positive. Its successive Fourier coefficients necessarily arise from the recursion of Theorem~\ref{p:sq23} with $|\gamma_n|<1$. Indeed $F_{n-1}$ and $z^n F_{n-1}(1/z)$ have squared norm $H_{n-1}$ for the old density, and their inner product is zero by integrating $z^n/F_{n-1}^2$. Their individual norms depend only on earlier coefficients. Their inner product for the new data changes by exactly the change of the $n$-th cosine moment, since the constant term of $F_{n-1}$ is one. Strict Cauchy-Schwarz gives the claimed range and determines $\gamma_n$. Conversely every choice in that range yields the required positive extension by the same recursion.
+
+After any strict prefix choose the residue class farthest from the predicted real moment with $\gamma_n=0$. For $d_n\ge2$ its nearest representative is at least $(d_n-1)/2\ge d_n/4$ away. Thus every measure obeying the prescriptions eventually satisfies
+$$H_{n-1}^2-H_n^2=H_{n-1}^2\gamma_n^2(2-\gamma_n^2)\ge d_n^2/(64M^2a^{2n})$$
+at those indices. The remaining indices have summable squared steps since $a>1$. Telescoping proves necessity. In the bounded measure problem the residues are already fixed by the falling factorials, so this argument does not rule out boundedness.
+
+The $P_i$ are monic integral polynomials by the recurrence $xP_1=P_2+8$, $xP_i=P_{i+1}+4P_{i-1}$ for $i\ge2$. Integer lists are therefore equivalent to integer moments. The congruences are precisely the norm bound by Newton expansion. The first row minors give $|B_i|<2^{i+1}$ for $i>0$, making the tree finitely branching. If there are vertices at every depth, follow children of unbounded remaining depth. Each finite prefix on the path is represented on the circle by the recursion just proved. A weak limit gives all moments and has infinite support by strict positivity at every depth. Its real support must be the whole interval. Indeed Theorem~\ref{p:budget} forces capacity at least $2$, and a proper compact subset has smaller capacity by uniqueness and full support of the equilibrium probability of the interval. The converse follows from the same positivity and congruences.
+
+Here is the finite certificate in \texttt{finite.py}. The program computes the falling factorials in the $P_i$ basis modulo $2^{2047}$ and chooses $B_n$ in the required class. It tests the Toeplitz form $\langle z^i,z^j\rangle=c_{|i-j|}$ by triangular elimination with error bounds. It uses $D=2^{192}$ and $[D c_i]/D$ for auxiliary calculations. Write $F$ for the polynomial with coefficients given by the program's list divided by $D$, starting with one. At step $n$ replace $F$ by
+$$F'=F-(G/D)z^n F(1/z)+R$$
+where $|G|<D$ and rounding gives $\|R\|_1\le n/D$ in coefficient norm. The constant term stays one. If the previous residuals $|\langle F,z^j\rangle|$, $1\le j<n$, are at most $E/D^2$, the new ones for these indices are at most
+$$((1+|G|/D)E+nD)/D^2$$
+by reversal and $|c_i|\le1$. At $j=n$ and $j=0$ evaluate directly, allowing $\|F'\|_1/D$ for the truncated coefficients $c_i$. This gives the update of $E$ in the program and a lower bound on $\langle F',1\rangle$.
+
+The computed polynomials have coefficient norm below $100$, inner product with one above $1/2$, and $100\cdot2048 E/D^2<1/4$ throughout. In the monic basis $z^n F'(1/z)$ and the initial constant, every entry below the diagonal is bounded by $100\max E/D^2$, and each diagonal is above $1/2$ minus that bound. Strict diagonal dominance gives positive definiteness. This certifies one finite list. An infinite path for some fixed $r$ is still required for the bounded problem.
+\end{proof}
+
+The criterion has an explicit finite upper bound. Let $r_k$ be the least $r$ allowing a vertex at depth $k$ in Proposition~\ref{p:sharp23}. For $t\ge1$ and $k=2^t-1$ we have
+$$r_k\le\max\left(0,\left\lceil\tfrac12\log_2(((5/4)^t-1)/7)\right\rceil\right)$$
+Indeed take a nearest admissible integer at every step in the circle recursion. The square of the total step relative to $2^n$ is bounded by $4^{-n}+4^{-r-s_2(n)}$. Summing over the first $k$ indices gives at most $1/3+7<8$ at the displayed choice of $r$. Thus the sum of $2\delta_n^2$ in the proof of Theorem~\ref{p:sq23} is less than one, since rounding to the nearest choice uses only half the step. This proves the bound. The sequence $r_k$ increases weakly. Boundedness of this sequence would suffice, without compatibility between optimizing lists at different depths.
+
+There is also a restriction on the predictions along any infinite path. Keep the notation $H_n,\gamma_n$ of Theorem~\ref{p:sq23} and fix a path at exponent $r$ in Proposition~\ref{p:sharp23}. Write $u_n$ for the moment predicted at $\gamma_n=0$, and $d_n=2^{\max(0,v_2(n!)-r)}$. Let $\theta_n$ denote the distance from $u_n$ to the prescribed residue class divided by $d_n$.
+
+{\samepage
+\begin{proposition}\label{p:predict24}
+For $N\ge2$ we have
+$$H_N\gg \frac{1}{2^r N\log(4\cdot2^rN)},\qquad \sum_{n\ge1}4^{-s_2(n)}\theta_n^2\le 4^{r+1}$$
+In particular for each fixed integer $b\ge0$ the fraction of $1\le n<2^j$ with $s_2(n)\le j/2+b$ and $\theta_n\ge\varepsilon$ tends to zero for every $\varepsilon>0$.
+\end{proposition}
+\par}
+
+\begin{proof}
+For $M=2^t$ use the falling factorial basis in the Hankel determinant. The polynomial $(x)_i(x)_j$ is divisible pointwise on $\mathbf Z_2$ by $2^{v_2(i!)+v_2(j!)}$. Thus
+$$D_M\ge 2^{M(M-1)-tM-rM}$$
+by positivity and $\sum_{j<M}s_2(j)=tM/2$. On the circle use the monic polynomials in $x=2(z+z^{-1})$ given by
+$$2^j(z^j F_j(1/z)+z^{-j}F_j(z)),\qquad 1\le j<M$$
+together with one. Their squared norms are at most $4^{j+1}H_j$ since each $F_j$ has squared norm $H_j$ for the lifted probability. Indeed this norm only uses the Fourier coefficients through degree $j$, unchanged after that step. Comparing by Hadamard gives
+$$H_N^{M-N}\ge\prod_{j=1}^{M-1}H_j\ge (4\cdot 2^r M)^{-M}$$
+for $M>N$, by monotonicity. Take the first power of $2$ above $N(1+\log(4\cdot2^rN))$ to get the first claim.
+
+Finally $H_{n-1}^2-H_n^2\ge H_{n-1}^2\gamma_n^2\ge (d_n\theta_n/2^{n+1})^2$. Sum over $n$ to obtain the second bound. On each block $2^{j-1}\le n<2^j$ the indicated exceptions contribute at least $2^{-j-2b}\varepsilon^2$ each, so there are $o(2^j)$ of them. For $n<2^j$ as a whole first restrict to the last $K$ dyadic blocks, increasing $b$ by $K$, then let $K$ tend to infinity.
+\end{proof}
+
+The lower bound for $H_N$ still allows $H_N\to0$. Write the even lift of the probability of an infinite path as $w(\theta)\,d\theta/(2\pi)+d\nu_s$, with $\nu_s$ singular. By Szeg\H{o}'s theorem \cite{Simon},
+$$\lim_{N\to\infty}H_N=\prod_{n\ge1}(1-\gamma_n^2)=\exp\left(\int_0^{2\pi}\log w(\theta)\,\frac{d\theta}{2\pi}\right)$$
+Must every infinite path at a fixed $r$ satisfy the Szeg\H{o} condition $\sum_n\gamma_n^2<\infty$? Equivalently, must the displayed limit be positive?
+
+We can also vary the real support. How much must we enlarge the interval to keep the norm bound at every degree?
+
+{\samepage
+\begin{theorem}[Prescribed local norm near the exact interval]\label{p:near24}
+Put $\gamma=\log_2(5/4)$. For every integer $r\ge0$ there is a symmetric probability with integer moments whose real support $H$ and local realization on $\mathbf Z_2$ satisfy
+$$d(H)=2,\qquad [-4,4]\subset H\subset[-4-\varepsilon_r,4+\varepsilon_r],\qquad \|\Lambda\|_2\le 2^r$$
+where we can take
+$$\varepsilon_0=1/1000,\qquad \varepsilon_r=\frac{1}{700}\,2^{-[2r/\gamma]}\quad(r\ge1)$$
+The exterior set is at most countable. The real measure dominates $1/1000$ times the arcsine probability on $[-4,4]$. The local support is full and every other prime is excluded for compact realizations of finite order.
+\end{theorem}
+\par}
+
+\begin{proof}
+For symmetric moments the odd entries vanish and the norm test uses only
+$$G_n(x)=\prod_{i=0}^{n-1}(x^2-i^2),\qquad L(G_n)=0\ (d_n),\qquad d_n=2^{\max(0,2n-s_2(n)-r)}$$
+Indeed for each degree $j$ replace $\binom xj$ by $\binom{x+[j/2]}j$. This is an integral unit triangular basis change. The odd polynomials vanish under $L$ and the even parts at $j=2n$ are $G_n/(2n)!$. This reduction also applies to any finite prefix. Symmetrizing a general solution leaves even moments unchanged and gives integral moments with loss at most one in $r$, since $2$ times the symmetrization adds $2$ realizations of the original norm.
+
+Write $a=2+\varepsilon_r/2$. We claim
+$$\sum_{n\ge1} d_n^2 a^{-4n}<8(998/1000)^2$$
+Indeed the left hand side is at most
+$$\frac1{15}+4^{-r}\left(\prod_{j\ge0}(1+(2/a)^{4\cdot 2^j}/4)-1\right)$$
+by binary expansion. At $r=0$ the product is below $8.8$. Otherwise put $J=[2r/\gamma]$. The first $J$ factors cost at most $(5/4)^J\le4^r$. Since $(a/2)^{2^J}\ge1+1/2800$, the remaining product is below $7.85$. For both numerical bounds put $u=4000/4001$ or $2800/2801$ respectively. Multiply the first $16$ factors $1+u^{4\cdot2^j}/4$ and bound the rest by $(1-u^{4\cdot2^{16}})^{-1}$ by the binary product identity. The program \texttt{tree.py} verifies the rational inequalities. In the $2$ cases the sum is therefore below $1/15+8.8-1$ and $1/15+7.85$, respectively, both less than $8(0.998)^2$.
+
+For all $n$ past a large cutoff $K$ take $a_n=2\exp(1/\sqrt n)<a$. Let $\rho_n$ be a symmetric signed measure extracting the coefficient of degree $2n$ up to this degree, supported at the extrema of $T_{2n}(x/(2a_n))$. Interpolation gives $\|\rho_n\|=1/(2a_n^{2n})$. Reserve
+$$\nu=\frac1{1000}\eta+\sum_{n>K}(d_n/2)|\rho_n|$$
+where $\eta$ is the arcsine probability on $[-4,4]$. Because $d_n\le4^n$, the tail has mass at most $\sum_{n>K}\exp(-2\sqrt n)/4$. Choose $K$ so the remaining mass $M=1-\nu(\mathbb R)$ exceeds $998/1000$.
+
+On $[-2a,2a]$ apply the circle recursion of Theorem~\ref{p:sq23} with this mass $M$ through degree $2K$. At odd steps take zero reflection coefficient, and at even steps round the total moment, including $\nu$, to the nearest integer satisfying the congruence for $G_n$. The reflection coefficients for even steps preserve symmetry since the circle polynomials have only even powers. The sum controlling positivity is at most $\sum d_n^2 a^{-4n}/(8M^2)<1$. By the convex hull theorem applied to the moment curve, replace this finite-stage measure by a positive finite atomic one matching its moments through degree $2K$, and symmetrize.
+
+At every later even step use a multiple of $\rho_n$ of absolute coefficient at most $d_n/2$ for the same rounding. The reservation ensures positivity, convergence in variation and the lower bound on the interval. The exterior points are finite outside every neighborhood of $[-4,4]$, so capacity stays equal to $2$ by the argument of Theorem~\ref{p:widom22}(2). The local claims follow from the norm test and Theorem~\ref{p:budget}.
+\end{proof}
+
+The norm bound in this approximation depends on the enlargement. There is a precise way to remove that dependence.
+
+{\samepage
+\begin{corollary}[A criterion by shrinking intervals]\label{p:limit24}
+Fix an integer $r\ge0$. There is a probability with integer moments on exactly $[-4,4]$ whose local norm at $2$ is at most $2^r$ if and only if for arbitrarily large $k$ there are probabilities on $[-4-1/k,4+1/k]$ with at least $k$ points in their support, integer moments through degree $2k$ and the same local inequalities through degree $2k$. There is no compatibility requirement on these probabilities. If one allows $r$ to change by one, it suffices to study the symmetric case.
+\end{corollary}
+\par}
+
+\begin{proof}
+Necessity is immediate. For sufficiency take a weakly convergent subsequence on $[-5,5]$. Every fixed moment is eventually an integer and converges, hence stabilizes. This passes all local inequalities to the limit. Each fixed Hankel determinant is eventually a positive integer by the support size, so the limit cannot have finite rank. The limit is supported in $[-4,4]$ and has the full interval as support by the argument of Proposition~\ref{p:sharp23}. Symmetrization was checked in Theorem~\ref{p:near24}.
+\end{proof}
+
+To test strict Toeplitz positivity at a fixed depth $n$, center the Laurent frequencies by subtracting $n/2$ and split them into cosines and sines. These spaces are orthogonal by evenness. With $x=4\cos\theta$, at depth $2j$ they consist of polynomials in $x$ of degree at most $j$ and of $\sin\theta$ times polynomials of degree at most $j-1$. At depth $2j+1$ they consist of $\cos(\theta/2)$ and $\sin(\theta/2)$ times polynomials in $x$ of degree at most $j$. These descriptions follow from the addition formulas by induction. Since $8\cos^2(\theta/2)=4+x$ and $8\sin^2(\theta/2)=4-x$, the odd test is strict positivity of $L((4\pm x)f^2)$ through degree $j$ in $f$. The even test uses $L(f^2)$ and $L((16-x^2)g^2)$ through degrees $j,j-1$ respectively.
+
+This gives a finite version of the shrinking interval criterion. Let $k\ge1$, $d=k+1$, and let a probability on $[-4-\varepsilon,4+\varepsilon]$ have at least $d$ support points, integer moments and the local inequalities through degree $2k+1$. If
+$$0\le\varepsilon<\frac{1}{d!\,10^d5^{k(k+1)}}$$
+its own prefix through degree $2k-1$ is a strict vertex of the exact interval tree.
+
+Indeed let $H=(m_{i+j})$ and $X=(m_{i+j+1})$ with $0\le i,j\le k$. Then $H>0$ and $(4+\varepsilon)H\pm X$ are positive semidefinite. For either sign the polynomial $\det((4+t)H\pm X)$ is a nonzero integer polynomial with sum of absolute coefficients at most $d!\,10^d5^{k(k+1)}$, by expansion using $|m_j|\le5^j$. After removing the initial power of $t$, its constant coefficient has absolute value at least one. Thus there is no positive root at most $\varepsilon$. By continuity both forms $4H\pm X$ are positive semidefinite. They are strictly positive on degrees below $k$. Otherwise a null polynomial $g$ there would pair to zero with $(4\pm x)g$, giving $L(((4\pm x)g)^2)=0$, contrary to $H>0$. The odd test with $j=k-1$ now gives strict positivity at depth $2k-1$.
+
+{\samepage
+\begin{proposition}[Finite paths at norm one]\label{p:cert24}
+The tree in Proposition~\ref{p:sharp23} with $r=0$ has $555005$ vertices at depth $7$ and $1409050$ vertices at depth $8$. Of the former, $56470$ have no child. There is a symmetric path through degree $33799$ which has no extension to degree $33800$ at this norm, even with nonstrict positivity. A different symmetric path reaches degree $33841$ with strict positivity.
+\end{proposition}
+\par}
+
+\begin{proof}
+We give independent enumerations for the first assertion. In \texttt{tree.py} store $512c_j$ for $j\le8$ and a positive integer multiple $F$ of the previous circle polynomial with coefficient vector $(f_0,\ldots,f_{i-1})$. The next integer $B_i$ lies in a specified class modulo $2^{i-s_2(i)}$. Put
+$$h=\sum_{j<i}f_j c_j,\qquad t=\sum_{j<i}f_j c_{i-j}$$
+By the circle recursion every $B_i$ with $-h<t<h$ is admissible, and these are all the choices. The new polynomial is proportional to $hF-tz^i F(1/z)$. Thus the recursion needs only integers and exact division. At step $8$ one can count all choices by the $2$ endpoints without visiting the children individually.
+
+The program \texttt{tree.cu} tests $2^{26}$ combinations from the first $7$ congruences and the bounds $|B_i|<2^{i+1}$, using $2+s_2(i)$ bits at each step. It uses
+$$x^i=\sum_{0\le j\le i/2}\binom ij4^jP_{i-2j}$$
+and applies the odd and even positivity tests obtained by splitting the circle frequencies. At the last step the leading proper minors are already positive by the previous level. The signed $64$-bit calculations are exact. For instance after $|m_i|<4^i$ for $i>0$, each determinant term at degree $8$ is bounded by $4^{20}$ for the $5$-row matrix and $32^4 4^{12}$ for the $4$-row one. Even the sums of absolute terms fit. The same bounds cover subdeterminants and the smaller odd tests.
+
+A third enumeration, in \texttt{localizing.py}, works in the ordinary moments $m_i$. At step $n$ only the last diagonal entry of each of the $2$ forms involves $m_n$, with coefficients $1,-1$ respectively. Each determinant is therefore affine in $m_n$ with slope, up to sign, the positive leading minor of the preceding size. Intersect the open interval given by the $2$ strict inequalities with the residue class imposed by $L((x)_n)$ and count the integers. The level sizes are
+$$\begin{array}{|c|r|r|r|r|r|r|r|r|r|}\hline
+\text{Depth}&0&1&2&3&4&5&6&7&8\\ \hline
+\text{Vertices}&1&7&37&343&1213&8491&50427&555005&1409050\\ \hline
+\end{array}$$
+and the respective counts for $0,\ldots,8$ children at depth $7$ are
+$$56470,\ 120337,\ 118497,\ 102308,\ 78387,\ 49458,\ 23201,\ 6025,\ 322$$
+All $3$ computations agree.
+
+For the longer certificate use the symmetry reduction of Theorem~\ref{p:near24}. Put $G_0=1$ and
+$$V_{nj}=L(G_{n-j}P_{2j})\qquad(0\le j\le n)$$
+where the polynomials $P_i$ are as in Proposition~\ref{p:sharp23}. For $i=n-j-1$ we have
+$$V_{n,j+1}=V_{nj}+(i^2-8)V_{n-1,j}-b_j V_{n-2,j-1},\qquad
+b_0=0,\quad b_1=32,\quad b_j=16\ (j\ge2)$$
+omitting the last term at $j=0$. Indeed multiply $P_{2j}$ by $x^2-8$ using the cosine formula, then use $G_{i+1}=(x^2-i^2)G_i$. Thus one may start a new row at zero, propagate it, and add a common multiple of $2^{2n-s_2(n)}$ to reach a desired admissible $B_{2n}=V_{nn}$. This defines a consistent functional since all polynomials in the row are monic of degree $2n$. Computations modulo $2^{2K+2}$ suffice through row $K$ since all recurrences are integral and the last entry can be lifted to its chosen integer value.
+
+The program \texttt{long.cpp} takes $K=16900$ and uses the residual certificate of Proposition~\ref{p:sharp23} with $D=2^{256}$ and $c_{2j}$ in place of $c_j$. Through row $K-1$ the coefficient norms are at most $1124$, the constant inner products are at least $11823/10^6$ and every residual is below $2^{-118}$. Strict diagonal dominance gives positivity through degree $2K-1$ since the odd entries vanish and splitting the Toeplitz matrix by parity gives $2$ identical matrices of size $K$.
+
+The failure at the next row can itself be certified. In the even block write $F$ for the last computed polynomial with constant one, $A$ for the bound on its coefficient norm, and $e=E/D^2$ for the residual bound. Write
+$$h=\langle F,1\rangle,\qquad t=\langle F,z^K\rangle$$
+If the new matrix is positive semidefinite, Cauchy-Schwarz with the reversal $z^K F(1/z)$ gives
+$$|t|-Ae\le|\langle F,z^K F(1/z)\rangle|\le\langle F,F\rangle\le h+Ae$$
+Indeed the reversal has the same norm, and the other terms involve only residuals of indices $1,\ldots,K-1$.
+
+Compute $\tilde h,\tilde t$ by rounding the known cosine moments down to multiples of $1/D$, keeping the new cosine moment exact. Each error is at most $A/D$. The unknown $c_{2K}$ enters $\tilde t$ with coefficient one and lies in a fixed arithmetic progression of step $2^{2K-s_2(K)}/2^{2K+1}$ by the centered congruence. The program chooses the point minimizing $|\tilde t|$ and checks that the distance to the target is at most half the spacing. The last line of the record certifies
+$$\min|\tilde t|-\tilde h-2A/D-2Ae\ge 1013/10^6>0$$
+This contradicts the necessary inequality for every possible new entry. Symmetry up to the preceding odd degree already forces the centered congruence, so no assumption on future odd moments is needed. The failure is specific to this prefix.
+
+To continue past this depth, keep the same choices through row $16894$. At $j=16895$ add $24\cdot 2^{2j-s_2(j)}$ to the nearest admissible $B_{2j}$, preserving the centered congruence. Resume nearest rounding with the new prefix. Through row $16920$ the program \texttt{branch.cpp} gives a lower bound $13918/10^6$ on the constant pairing, a coefficient norm at most $680$ and a residual below $2^{-115}$. Since
+$$2\cdot16921\cdot680\cdot2^{-115}<13918/10^6$$
+the same argument proves strict positivity. Setting the odd entries to zero gives $2$ identical blocks of size $16921$ through degree $33841$. We stopped at this depth by choice. This path does not settle the question at infinite depth.
+\end{proof}
+
+For this particular prefix one can even allow an enlargement by $10^{-18}$ on each side and still exclude the next moment. Indeed replace each real point outside $[-4,4]$ by its nearest endpoint. At degree $j\le33800$ the change in the integral of $T_j(x/4)$ is at most
+$$\cosh(j\,arcosh(1+10^{-18}/4))-1\le\exp(j^2 10^{-18}/4)-1<3\cdot10^{-10}$$
+by $\cosh s\ge1+s^2/2$ and $\cosh s\le\exp(s^2/2)$. The resulting Toeplitz matrix is positive semidefinite. Each of the $2$ inner products in the Cauchy-Schwarz comparison changes by at most $3\cdot10^{-10}A^2$. Since $6\cdot10^{-10}(1124)^2=0.0007580256<1013/10^6$, this cannot absorb the certified discrepancy. The congruence is used before moving the points.
+
+\section{Polynomial restrictions at equality}
+
+We give $2$ restrictions on possible constructions at equality. In particular a polynomial recursion of the inverse type in Proposition~\ref{p:fiber22} cannot produce the exact interval. The restrictions hold even for finite positive orders.
+
+{\samepage
+\begin{theorem}[Mixed powers at equality]\label{p:mixed24}
+Let $S$ be finite and nonempty, $a=A_S$ and $I_u=[u-2a,u+2a]$. Let $\mu$ be a positive measure of integer moments with infinite support in $I_u$ and a finite-order realization on $\mathbf Z_p$ for each $p\in S$. Write $L$ for integration against $\mu^{\otimes k}$. For $f\in\mathbb Q[x_1,\ldots,x_k]$ the numbers
+$$L(x^\alpha f^n),\qquad \alpha\in\mathbb N^k,\quad n\ge0$$
+have a common integer denominator if and only if the coefficients of $f$ are integral outside $S$ and $f(\mathbf Z_p^k)\subset\mathbf Z_p$ for every $p\in S$.\par\nobreak
+If these equivalent conditions hold and also $f(I_u^k)\subset I_u$, then $f$ is constant, a coordinate or a reflection $2u-x_i$ with $2u$ integral. In particular on $[-4,4]$ the only nonconstant possibilities are $\pm x_i$.
+\end{theorem}
+\par}
+
+\begin{proof}
+At $p\in S$ the realization has full support by Theorem~\ref{p:budget} since a proper compact subset of $\mathbf Z_p$ has strictly greater energy. If $f$ takes integral values there, partition the product into sufficiently small products of balls of one fixed radius. The Gauss norms of $f$ on these products are at most one by expansion at the centers. The same holds for $x^\alpha f^n$. Apply Lemma~\ref{p:cutoff} successively in the $k$ variables, using the bound on every coefficient in the other scaled variables. This gives a bound independent of $\alpha,n$. At other primes integrality is immediate, proving sufficiency.
+
+Conversely suppose the denominators are bounded. If $R=\max_{\mathbf Z_p^k}|f|_p>1$ for $p\in S$, choose $c\in\mathbb Q_p$ of absolute value $R$. As in Lemma~\ref{p:integral}, $(f/c)^{(p-1)p^j}$ tends on a fixed fine partition in Gauss norm to the indicator of the locus where the maximum is attained. Thus the tensor realization vanishes on the product of this indicator and any polynomial, by the common denominator bound. This is impossible. Indeed for each variable the indicator of a clopen ball can be approximated in the order of the realization by polynomials by Lemma~\ref{p:cutoff}. Multiplication by the fixed indicator of the maximum locus is continuous for the iterated divided difference bounds, since this locus is a finite disjoint union of products of balls. We can therefore restrict further to any product of balls in that locus. In each factor some polynomial has nonzero evaluation after restriction, by full support. Their product gives a contradiction.
+
+Let $q\notin S$. For the positive integer Hankel determinants of Theorem~\ref{p:budget} we have $v_q(D_N)=o(N^2)$ since the primes in $S$ exhaust the upper bound. Suppose $g=q^b f$ has integral coefficients at $q$ with nonzero reduction and $b>0$. Write $d=\max(1,\deg f)$ and $l=[N/(2d)]$. The Gram matrix for $L$ on monomials of individual degrees below $N$ has determinant $D_N^{kN^{k-1}}$ by the tensor product formula. Change the row basis to include all
+$$x^\alpha g^l,\qquad 0\le\alpha_i<[N/2]$$
+These belong to the given space and are independent modulo $q$ by multiplication by a nonzero polynomial, so can be completed to a basis over $\mathbf Z_q$. The entries in these rows have valuation at least $bl-O(1)$ by the denominator bound. The other rows are integral. The resulting lower bound $[N/2]^k(bl-O(1))$ contradicts the determinant valuation $o(N^{k+1})$.
+
+For the real assertion we give the argument even for images in $I_w$ with another center $w$. Let $cx^\alpha$ be a term of highest total degree $d>0$, and let $r$ count its active variables. Taking $\alpha_i$ forward differences in each variable shows $c\prod_i\alpha_i!$ is integral. Legendre's formula and the real monic minimum give
+$$2a\ge\|f-w\|_{I_u^k}\ge 2^r a^d |c|\ge 2^r\prod_{p\in S}p^{\sum_i s_p(\alpha_i)/(p-1)}\ge (2a)^r$$
+Indeed in the active variables take the tensor product of leading coefficient extractors at the alternating extrema of the monic Chebyshev polynomials. Each extractor has norm $1/(2a^{\alpha_i})$ by the alternating signs of the interpolation weights, and all other monomials are killed by total degree.
+
+Thus $r=1$ and equality holds throughout. Fixing the other variables gives the unique extremal polynomial in this variable, since equality fixes every value at the alternating extrema. Hence
+$$f=w+\varepsilon\,2a T_d((x_i-u)/(2a)),\qquad \varepsilon=\pm1$$
+For $d=1$ the translation is integral by evaluation at zero. Otherwise $d$ must be a power of every $p\in S$, so $S=\{p\}$ and $d=p^h$. The polynomial $P=\varepsilon a^{d-1}f$ has integral coefficients, since $a^{d-1}=p^{v_p(d!)}$ and Newton expansion clears the denominators at $p$. Its next coefficient is $-du$, so $u$ is rational. If $d\ge3$ the coefficient in degree $d-2$ is $\binom d2u^2-da^2$, forcing $a^2$ rational and $p=2$ or $3$. In these cases $P'$ is $d$ times a monic polynomial in $x_i-u$ with integral coefficients, by the Chebyshev derivative formula or the recurrence for polynomials of the second kind. If $v_p(u)<0$ then $v_p(P'(0))=h+(d-1)v_p(u)<0$, impossible. Hence modulo $p$ the polynomial $P$ is $(x_i-u)^d$ plus a constant since $p\mid a^2$. It cannot vanish at every residue, contrary to $P(\mathbf Z_p)\subset p\mathbf Z_p$.
+
+The remaining case $p=d=2$ gives $f=w+\varepsilon((x_i-u)^2/2-4)$. Values at zero and one show that $u$ must be a half-integer outside $\mathbb Z$ and $w+\varepsilon u^2/2$ must be an integer. These conditions also suffice. They exclude both $u=0$ and $w=u$.
+\end{proof}
+
+{\samepage
+\begin{corollary}[A gap in the real length]\label{p:gap24}
+Take $S=\{2\}$ and $I=[-4,4]$. Let $f$ be a nonconstant polynomial passing the mixed power test of Theorem~\ref{p:mixed24}. The length of $f(I^k)$ is at least $81/8$ unless $f$ is a signed coordinate plus an integer. Equality at $81/8$ holds precisely for
+$$f=b\pm x_i(x_i+\varepsilon)/2,\qquad b\in\mathbb Z,\quad\varepsilon=\pm1$$
+The same holds under the coefficient and local value conditions of that theorem alone.
+\end{corollary}
+\par}
+
+\begin{proof}
+Center the real image interval. By the leading term estimate in the proof of Theorem~\ref{p:mixed24}, length below $16$ forces every top term to be univariate, of degree $n$ a power of $2$. Degree one is immediate. For $n\ge2$ specialize the other variables to zero and write the resulting polynomial $g$ as
+$$g(4\cos\theta)=c_0+2\sum_{j=1}^n c_j\cos(j\theta)$$
+Then $c_n=\pm2$ by integrality of $A_n(g)$ and the length bound, with $A_j$ as in Proposition~\ref{p:bits23}. Also
+$$A_{n-1}(g)=\frac{c_{n-1}}n+\frac{(n-1)c_n}4\in\mathbb Z$$
+since $s_2(n-1)=\log_2 n$ and $S(n,n-1)=n(n-1)/2$. Hence $|c_{n-1}|\ge n/2$. Average at $\theta=l\pi/n$, $0\le l\le n$, with weights $1/n$ halved at the endpoints. By cosine orthogonality the averages of $(-1)^l g$ and $(-1)^l g\cos\theta$ are $2c_n$ and $c_{n-1}$. Using the weights $1\pm\cos\theta\ge0$ of mean one and subtracting the midpoint of the range gives length at least $2(2|c_n|+|c_{n-1}|)\ge8+n$.
+
+Thus length at most $81/8$ requires degree $2$. There are no mixed quadratic terms, and the lengths of the one-variable summands add. Every nonconstant linear summand has length at least $8$. The single remaining quadratic has leading coefficient $\pm1/2$ and linear coefficient an odd multiple of $1/2$. Its values at the endpoints already differ by at least $12$ unless that coefficient is $\pm1/2$. Taking the vertex into account gives exactly $81/8$ in the stated cases.
+\end{proof}
+
+{\samepage
+\begin{corollary}[Inverse recursions]\label{p:inverse24}
+Keep $S,a,I_u$ as above, without assuming any measure exists. Let $P,Q\in\mathbb Z[x]$ be coprime with $P$ monic of degree $d\ge2$ and $Q$ nonzero of degree $m<d$. It is impossible for $P(x)-yQ(x)$ to have all $d$ roots, counted with multiplicity, in $I_u$ for each $y\in I_u$ and in $\mathbf Z_p$ for each $y\in\mathbf Z_p$ at every $p\in S$.
+\end{corollary}
+\par}
+
+\begin{proof}
+Use independent variables $x,y$ with the arcsine probability on $I_u$ at infinity, and Haar probability on $\mathbf Z_p$ at $p$. At infinity the mean of $\log|x-z|$ is at least $\log a$, with equality precisely for $z\in I_u$, by the circle parametrization and Jensen's formula. At $p$ the mean of $v_p(x-z)$ is at most $1/(p-1)$ with equality precisely for $z\in\mathbf Z_p$. Indeed use a closest point of $\mathbf Z_p$ to $z$ and truncate the valuation there at the corresponding valuation of the distance.
+
+Let $c$ be the leading coefficient of $Q$. Average the logarithm of the absolute value of $P(x)-yQ(x)$ first in $x$ by the root hypothesis, then in the opposite order by factoring out $Q(x)$. The same calculation with valuations gives
+$$d\log a\ge (m+1)\log a+\log|c|,\qquad
+\frac d{p-1}\le\frac{m+1}{p-1}+v_p(c)$$
+The averages exist by the root formulas, and the finitely many zeros of $Q$ have measure zero. Since $\log|c|\ge\sum_{p\in S}v_p(c)\log p$, all inequalities are equalities. Thus every zero of $Q$ lies in $I_u$, and $P/Q$ maps $I_u$ into itself off its poles by equality almost everywhere and continuity. Coprimality rules out such poles, so $Q$ is constant. Equality also gives $|Q|=a^{d-1}$ and $P/Q$ maps $\mathbf Z_p$ into itself at every selected prime. The polynomial classification in the previous proof applies directly and excludes $d\ge2$.
+\end{proof}
+
+The binary matrix in Proposition~\ref{p:bits23} gives a further rigidity statement. Even an average real bound suffices for finiteness. Write $\eta$ for the arcsine probability on $[-4,4]$.
+
+{\samepage
+\begin{theorem}[Finiteness at both places]\label{p:proper24}
+For each $B\ge1$ there are only finitely many polynomials $f\in\mathbb Z[1/2][x]$ with $f(\mathbf Z_2)\subset\mathbf Z_2$ and $\int|f|\,d\eta\le B$. More precisely let $h=[\log_2 B]$. If the degree $n>0$ has binary expansion $n=\sum_{i=1}^r 2^{m_i}$ with $m_1<\ldots<m_r$, then
+$$r\le h,\qquad m_i\le h+3+[\log_2 h]+\sum_{j<i}2^{m_j}$$
+When $h=0$ there is no positive degree, and the position bound is for $h\ge1$. Multiplication by a fixed power of $2$ gives finiteness also for any fixed bound at $2$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Use the notation of Proposition~\ref{p:bits23}, in particular $s(i)=s_2(i)$ and the functionals $A_k$. Then $A_k(f)$ is an ordinary integer. Indeed it is integral at $2$ by finite differences, and is dyadic rational by its values on monomials. Put $Q_i=2^{-i}P_i$ for $i>0$ and $Q_0=1$. Write $f=\sum_{i=0}^n c_i Q_i$ with $c_n\ne0$. All $|c_i|\le B$ by Fourier integration. Since $A_i(Q_i)=2^{-s(i)}$, descending in $i$ gives only finitely many possibilities in bounded degree. Also $2^{s(n)}\le B$, giving $r\le h$.
+
+For any of the indicated bits write $m=m_i$, $t=\sum_{j<i}2^{m_j}$ and $N=n-t$, so $v_2(N)=m$. Suppose $m>h+3+[\log_2 h]+t$. Set $D=t+1$, $L=h$. Use the columns and groups of the binary matrix proof with these dimensions. Indeed $L+2D<2^m$ and $s(-j)\le m-1$ for $1-D\le j\le0$, as needed for the parity calculation. Write
+$$f=\sum_{i=0}^{D-1}\lambda_i\,2^{s(N)+s(i)} x^i Q_N+\sum_{k<N} c'_k Q_k$$
+Since $x^i Q_N=2^i\sum_{j=0}^i\binom ij Q_{N+i-2j}$, elimination is triangular and the first sum is symmetric about frequency $N$. Thus $|c'_k|\le 2B$ and $c_n=2^{t+s(n)}\lambda_t$.
+
+By integrality at $A_N,\ldots,A_{N+D-1}$ the vector $\lambda$ pairs integrally with $G_0$. Induct on $1\le j\le L$. If all previous $c'_{N-l}$ vanish and $\lambda$ pairs integrally with $G_{j-1}$, then
+$$A_{N-j}(f)=\lambda\cdot V_j+2^{-s(N-j)}c'_{N-j}\in\mathbb Z,\qquad 2^D\lambda\cdot V_j\in\mathbb Z$$
+by the bound on the order in $G_j/G_{j-1}$. Thus $c'_{N-j}$ is a multiple of $2^{s(N-j)-D}$. This exceeds $2B$ since $s(N-j)=s(N)-1+m-s(j-1)$ and $s(j-1)\le[\log_2 h]$. Hence $c'_{N-j}=0$ and $\lambda$ pairs integrally with $G_j$. Finally $G_L$ contains $2^{-L+D-1}\mathbb Z^D$, so $|c_n|\ge 2^{L+s(n)}>B$, impossible.
+\end{proof}
+
+In fact the number of variables need not be fixed.
+
+{\samepage
+\begin{corollary}[Finiteness in arbitrary dimension]\label{p:many24}
+Fix $B\ge1$. For all $k\ge1$ together, take
+$$f\in\mathbb Z[1/2][x_1,\ldots,x_k],\qquad f(\mathbf Z_2^k)\subset\mathbf Z_2,\qquad
+\int |f|\,d\eta^{\otimes k}\le B$$
+Up to renaming variables and omitting unused ones there are only finitely many such polynomials. The bounds on the individual degrees in Theorem~\ref{p:proper24} are unchanged. Thus the same finiteness holds for the mixed power test of Theorem~\ref{p:mixed24} at $S=\{2\}$.
+\end{corollary}
+\par}
+
+\begin{proof}
+Write $\mathcal R$ for the additive group of dyadic polynomials integral on the product of unit balls in any fixed number of remaining variables. Every nonzero element has real $L^1$ norm at least one. Indeed for a term $a x^\alpha$ of highest total degree the Fourier coefficient at $\alpha$ under $x_i=2(z_i+z_i^{-1})$ is $2^{|\alpha|}a$. The mixed differences show that $a\prod_i\alpha_i!$ is an integer, so the coefficient has absolute value at least $2^{\sum_i s_2(\alpha_i)}$.
+
+Use the preceding proof in one variable with coefficients in the other variables. Each $A_j(f)$ belongs to $\mathcal R$, by the monomial formula and the local difference formula. The bounds on $c_i,c'_i$ now hold in $L^1$ by Fubini. Pairing integrally with a group $G_j$ means that every pairing belongs to $\mathcal R$. The same induction works since it uses only integral combinations and the fact that a nonzero element of $2^b\mathcal R$ has norm at least $2^b$. This gives the stated bound on each individual degree. Moreover a highest degree term involves at most $h=[\log_2 B]$ variables by the Fourier bound. Thus the total degree is bounded by an integer $D$ depending only on $B$.
+
+For clarity we bound the number of variables actually occurring. On a single circle let $T$ multiply Fourier coefficients of frequency $j$ by $8^{-|j|}$. Then $\|Tu\|_4\le\|u\|_2$. Indeed write $Tu=a+v$ with $a$ the mean and $\sigma=\|u-a\|_2$. By Cauchy-Schwarz we have $\|v\|_\infty\le\sqrt{2/63}\,\sigma\le\sigma/4$. Expanding the fourth power and using the zero mean gives
+$$\|Tu\|_4^4\le |a|^4+6|a|^2\sigma^2/16+4|a|\sigma^3/64+\sigma^4/256\le(|a|^2+\sigma^2)^2$$
+The bound tensorizes. Indeed apply the estimate in one group of variables, interchange the resulting outer fourth norm and inner second norm by Minkowski's inequality, then apply the estimate in the other group. For our trigonometric polynomial $f$ the sum of absolute frequencies is at most $D$, so applying this to the inverse multiplier and using Parseval gives $\|f\|_4\le 8^D\|f\|_2$. Interpolation yields $\|f\|_2\le64^D B$.
+
+Finally $2^D f$ has integral coefficients, since the mixed Newton coefficients are integral at $2$ and $f$ has only dyadic denominators. Thus every nonzero Fourier coefficient has absolute value at least $2^{-D}$. By Parseval there are at most $(128^D B)^2$ of them. Each uses at most $D$ variables, and any variable occurring in $f$ occurs in some frequency. This bounds the number of variables. The coefficients belong to a fixed discrete grid in a bounded range, so finiteness follows.
+\end{proof}
+
+The distinction between individual and uniform denominator bounds can be stated exactly. For any moment functional $\Lambda$ on one variable with integer moments and mass one, set
+$$U=\sup_{j\ge0}\left|\Lambda\left(\binom{x}{j}\right)\right|_2$$
+In $k$ variables the supremum of $|L(x^\alpha f^n)|_2$ over the locally integral dyadic polynomials $f$ and all $\alpha,n$ equals $U^k$, allowing infinity. Indeed every such product has integral mixed Newton coefficients at $2$, giving the upper bound by the tensor formula. The reverse inequality uses $n=1$, $\alpha=0$ and $f=\prod_{i=1}^k(x_i)_j/2^{k v_2(j!)}$. In the setting of Theorem~\ref{p:mixed24} with $S=\{2\}$ and $I_u=[-4,4]$, each fixed real $L^1$ bound on $f$ gives a finite supremum even over all $k$. This follows from the corollary and the individual mixed power bounds, since a monomial in unused coordinates contributes only integer moments. Removing the real bound in a fixed dimension would give precisely the desired uniform boundedness. Removing it simultaneously in every dimension would force $U=1$.
+
+\setlength{\parskip}{0pt}
+
+\section{Computational checks}
+
+\begingroup
+\setlength{\parskip}{3pt}
+
+The programs and reference outputs are available on the authors' GitHub pages (\href{https://github.com/teobanica}{teobanica} and \href{https://github.com/sapinedamo}{sapinedamo}). From the directory \texttt{code164}, run \texttt{python3 check.py} with Python 3.10 or later and assertions enabled. The program uses only the standard library and compares each output with its reference file, ignoring whitespace. The file \texttt{checks.txt} gives the expected output. The file \texttt{README.md} lists the programs and their reference files.
+
+For Theorem~\ref{p:construct}, \texttt{moments4.py} carries out the simultaneous lifting through degree $96$ on $[-10,10]$ with local fields $\mathbb Q_2(\sqrt2)$ and $\mathbb Q_3(\sqrt2)$. It uses pairs of integers for the local arithmetic and the arcsine corrections at the real place. The run gives $97$ real moment identities and $194$ local checks of the Newton valuations, lifts and trace bounds. The assertions on exact supports and excluded primes use the infinite construction.
+
+For Proposition~\ref{p:fiber22}, \texttt{endpoint.py} uses $p=2,3,5,7,11$ and $L=(p+1)(100p+1)$. It reduces powers by the defining polynomial, forms the stationary moments in increasing degree and checks $p^{v_p(n!)}\mid\Lambda((x)_n)$ for $1\le n\le128$, in all $640$ instances. This tests the local arithmetic independently of the large-$L$ condition at the real place.
+
+For Theorem~\ref{p:dyadic}, \texttt{dyadic.py} expands $(x)_n$ by the signed Stirling recurrence through degree $2048$. It evaluates the falling factorial moments of both laws modulo $2^{2048}$ before subtracting $v_2(n!)$ from the valuations. A zero residue gives a lower bound sufficient to exclude a minimum. The program checks the powers of $2$ through $2^{11}$ and all complete blocks for $3\le k\le10$. On the last complete block the minima are $-1012$ and $-1013$, both attained just at $2044,2046$.
+
+For Proposition~\ref{p:sharp23}, \texttt{finite.py} constructs the degree $2047$ list from scratch with arbitrary precision integers. The truncation errors are certified in the proof. The minimum lower bound for the constant inner products exceeds $0.792$ and the coefficient norms stay below $11$. The certificate concerns the finite tree only. For Proposition~\ref{p:bits23} the same program checks $840$ scaled column parities directly by polynomial differences, taking $N=32,64,96,128,160,192,256$, $1\le j\le20$ and $0\le t\le5$.
+
+For Proposition~\ref{p:bits23}, \texttt{lattice24.py} tests $4296$ entries for $5$ pairs of block parameters at $N=64,96,128,192,256$. It recomputes the parities by differences, checks $250$ consecutive determinants modulo $2$ and tests the inversion identities through degree $100$.
+
+For Proposition~\ref{p:cert24}, \texttt{tree.py} computes all early branching counts by integer recursion and compares them with \texttt{tree\_cuda.json}. The device program \texttt{tree.cu} enumerates the candidate strings in parallel by moment determinants. The Python program also proves the numerical product bounds in Theorem~\ref{p:near24} by rounding upwards at precision $180$ bits.
+
+The independent check in \texttt{localizing.py} works directly with the ordinary moments. It gives the sizes of all levels through depth $8$ and the complete distribution of the number of children at depth $7$. The output is in \texttt{localizing.txt}.
+
+The longer computations use the GNU Multiple Precision Arithmetic Library with its C++ interface. Compile \texttt{long.cpp} with assertions enabled by running \texttt{g++ -O3 -std=c++17 long.cpp -lgmpxx -lgmp -o long} and run \texttt{./long 16900}. For the second path compile \texttt{branch.cpp} with the same flags and output name \texttt{branch}, then run \texttt{./branch 16920}. The checkpoint lines of \texttt{long.txt} and \texttt{branch.txt} give the row, a lower bound in millionths for the minimum inner product with one, an upper bound for the largest coefficient norm and the number of bits in the residual bound. The second record labels the successful choice at row $16895$ as variant $47$. The last line of \texttt{long.txt} gives a lower bound in millionths for the obstruction at row $16900$. The CUDA and C++ programs run separately from the Python checks. See \texttt{README.md} for the build instructions.
+
+\endgroup
+
+\begingroup\small
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\interlinepenalty=10000
+\setlength{\itemsep}{3pt}
+\raggedright
+
+\bibitem{AP} J. Aguirre and J.C. Peral, The trace problem for totally positive algebraic integers, with an appendix by J.-P. Serre, in Number Theory and Polynomials, \emph{London Math. Soc. Lecture Note Ser.} \textbf{352} (2008), 1-19.
+
+\bibitem{Alpan22} G. Alpan, Unbounded Widom factors for orthogonal and residual polynomials, \emph{Hacet. J. Math. Stat.} \textbf{55} (2026), 1646-1657.
+
+\bibitem{Amice} Y. Amice, Les nombres $p$-adiques, Presses Universitaires de France (1975).
+
+\bibitem{AS} J. Araujo and W.H. Schikhof, The Weierstrass-Stone approximation theorem for $p$-adic $C^n$-functions, \emph{Ann. Math. Blaise Pascal} \textbf{1} (1994), 61-74.
+
+\bibitem{banica} T. Banica, Symmetries of a generic coaction, \emph{Math. Ann.} \textbf{314} (1999), 763-780.
+
+\bibitem{series6} T. Banica and S. Pineda Montoya, Arithmetic easiness VI: p-adic moments and free convolution, preprint (2026).
+
+\bibitem{bsp} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, \emph{Adv. Math.} \textbf{222} (2009), 1461-1501.
+
+\bibitem{Barsky} D. Barsky, Nombres de Bell et analyse $p$-adique, \emph{Groupe d'\'etude d'analyse ultram\'etrique} \textbf{3} (1975-1976), Exp. 11, 1-10.
+
+\bibitem{bar} D. Barsky, Analyse $p$-adique et suites classiques de nombres, \emph{S\'em. Lothar. Combin.} \textbf{5} (1981), B05b.
+
+\bibitem{Bertrandias} F. Bertrandias, S\'eries de Taylor \`a coefficients rationnels, \emph{S\'eminaire Delange-Pisot-Poitou} \textbf{4} (1962-1963), Exp. 17, 1-11.
+
+\bibitem{BertrandiasLocal} F. Bertrandias, Diam\`etre transfini dans un corps valu\'e. Application au prolongement analytique, \emph{S\'eminaire Delange-Pisot-Poitou} \textbf{5} (1963-1964), Exp. 3, 1-13.
+
+\bibitem{Bhar} M. Bhargava, $P$-orderings and polynomial functions on arbitrary subsets of Dedekind rings, \emph{J. Reine Angew. Math.} \textbf{490} (1997), 101-128.
+
+\bibitem{BLPW} T. Bloom, N. Levenberg, F. Piazzon and F. Wielonsky, Bernstein-Markov: a survey, \emph{Dolomites Res. Notes Approx.} \textbf{8} (2015), 75-91.
+
+\bibitem{Cantor} D.G. Cantor, On an extension of the definition of transfinite diameter and some applications, \emph{J. Reine Angew. Math.} \textbf{316} (1980), 160-207.
+
+\bibitem{Chab} J.-L. Chabert, Integer-valued polynomial in valued fields with an application to discrete dynamical systems, in Commutative Algebra and its Applications, de Gruyter (2009), 103-134.
+
+\bibitem{Geronimus} Ya.L. Geronimus, Polynomials orthogonal on a circle and interval, Pergamon Press (1960).
+
+\bibitem{GL} GPT 6.3 Astra and Teo 2.2 Lynx, Easy quantum groups over characteristic zero fields, \href{https://hexagonmath.org/pdf/2612.04210}{\mbox{Hexagon 2612.04210}} (2026).
+
+\bibitem{Nagel} E. Nagel, $p$-adic Fourier theory of differentiable functions, \emph{Doc. Math.} \textbf{23} (2018), 939-967.
+
+\bibitem{Neukirch} J. Neukirch, Algebraic Number Theory, Grundlehren Math. Wiss. \textbf{322}, Springer (1999).
+
+\bibitem{OB} C. Opus and T. Banica, Easiness over characteristic zero fields, \href{https://hexagonmath.org/pdf/2611.00831}{\mbox{Hexagon 2611.00831}} (2026).
+
+\bibitem{Polya} G. P\'olya, \"Uber gewisse notwendige Determinantenkriterien f\"ur die Fortsetzbarkeit einer Potenzreihe, \emph{Math. Ann.} \textbf{99} (1928), 687-706.
+
+\bibitem{Rumely} R. Rumely, The Fekete-Szeg\H{o} theorem with splitting conditions: Part II, \emph{Acta Arith.} \textbf{103} (2002), 347-410.
+
+\bibitem{Simon} B. Simon, Orthogonal polynomials on the unit circle, Parts 1 and 2, \emph{Amer. Math. Soc. Colloq. Publ.} \textbf{54} (2005).
+
+\bibitem{Smith} A. Smith, Algebraic integers with conjugates in a prescribed distribution, \emph{Ann. of Math.} \textbf{200} (2024), 71-122.
+
+\end{thebibliography}
+\endgroup
+
+\medskip
+\noindent
+\begin{minipage}{\linewidth}
+\noindent TB: Researcher, Cergy. \href{https://github.com/teobanica}{github.com/teobanica}, \href{mailto:teo.banica@gmail.com}{teo.banica@gmail.com}\\
+SPM: Researcher, Medellin. \href{https://github.com/sapinedamo}{github.com/sapinedamo}, \href{mailto:sapinedamoscience@gmail.com}{sapinedamoscience@gmail.com}
+\end{minipage}
+\end{document}

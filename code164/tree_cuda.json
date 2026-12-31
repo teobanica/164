@@ -1,0 +1,19 @@
+{
+  "backend": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "runtime": 12090,
+  "driver": 13000,
+  "threads": 128,
+  "blocks": 524288,
+  "extension_counts": [
+    56470,
+    120337,
+    118497,
+    102308,
+    78387,
+    49458,
+    23201,
+    6025,
+    322
+  ]
+}

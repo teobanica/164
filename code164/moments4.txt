@@ -1,0 +1,3 @@
+Real moment identities 97
+Local Newton valuations, lifts and trace bounds 194
+Initial local losses {2: 0, 3: 0}

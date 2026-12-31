@@ -1,0 +1,24 @@
+1 0
+2 8
+3 0
+4 96
+5 0
+6 1280
+7 0
+8 17984
+9 0
+10 260608
+11 0
+12 3852224
+13 0
+14 57718144
+15 0
+16 873218880
+Through 31 lower diagonal per mille 967 max row sum ceiling 2 error bits 182
+Through 63 lower diagonal per mille 953 max row sum ceiling 2 error bits 180
+Through 127 lower diagonal per mille 929 max row sum ceiling 3 error bits 178
+Through 255 lower diagonal per mille 905 max row sum ceiling 4 error bits 176
+Through 511 lower diagonal per mille 873 max row sum ceiling 5 error bits 173
+Through 1023 lower diagonal per mille 833 max row sum ceiling 8 error bits 170
+Through 2047 lower diagonal per mille 792 max row sum ceiling 11 error bits 166
+Binary column checks: 840
