@@ -1,0 +1,23 @@
+{
+  "title": "Arithmetic easiness VII: integer moments and capacity",
+  "description": "We prove a converse to the capacity bound for integer moments with prescribed supports and local orders. We also compute the dyadic minima of Mahler valuations for the arcsine and semicircle laws of radius 4. This release includes the 44-page preprint, LaTeX source, programs and reference outputs.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Pineda Montoya, Santiago"
+    }
+  ],
+  "keywords": [
+    "Integer moments",
+    "Hankel determinant",
+    "p-adic measure",
+    "capacity",
+    "Mahler coefficients"
+  ]
+}
